@@ -123,11 +123,12 @@ function Plates({ progress, callouts }: { progress: Props['progress']; callouts?
 
   useFrame((state) => {
     const cam = state.camera as THREE.OrthographicCamera
-    const z = Math.min(state.size.width * 0.9, state.size.height) / 5.6
-    if (Math.abs(cam.zoom - z) > 0.5) { cam.zoom = z; cam.updateProjectionMatrix() }
     const p = progress.current
     const steps = Math.min(p / 0.8, 1) * 5 // 0~5
     const fin = smooth(0.8, 0.96, p) // 최종: 분해된 스택
+    // ref --stack_fit_scale: 완성 스택이 핀 높이를 채우도록 최종 단계에서 확대 (아래 빈 띠 방지)
+    const z = (Math.min(state.size.width * 0.9, state.size.height) / 5.6) * THREE.MathUtils.lerp(1, state.size.width > 600 ? 1.6 : 1.1, fin)
+    if (Math.abs(cam.zoom - z) > 0.5) { cam.zoom = z; cam.updateProjectionMatrix() }
     const t = state.clock.elapsedTime
     plates.forEach(({ g, mats }, i) => {
       const local = steps - i - 0.5

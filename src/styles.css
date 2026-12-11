@@ -81,7 +81,7 @@ strong { font-weight: 700; }
 .spot_bg canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; }
 .spot_fallback { position: absolute; inset: 0; background: radial-gradient(80% 60% at 70% 80%, rgba(8, 127, 131, 0.5), transparent 70%), var(--bg); }
 .spot_dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
-.spot_inner { display: flex; align-items: flex-end; width: 100%; max-width: 1920px; min-height: 100svh; margin: 0 auto; padding: 120px var(--pad) clamp(60px, 7.2917vw, 140px); }
+.spot_inner { box-sizing: border-box; display: flex; align-items: center; width: 100%; max-width: 1920px; min-height: inherit; margin: 0 auto; padding: 20px var(--pad); }
 .spot_box { width: 100%; color: #fff; mix-blend-mode: difference; }
 .spot_title { width: 100%; font-size: clamp(58px, 4.1165px + 14.3689vw, 280px); font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
 .spot_title .mask { position: relative; width: fit-content; white-space: nowrap; padding-bottom: 0; }
@@ -141,19 +141,20 @@ strong { font-weight: 700; }
 
 /* ---------- Technology stack (ref .section_stack) ---------- */
 .stack { background: #000; }
-.stack_pin { height: 100svh; display: flex; align-items: center; overflow: clip; }
-.stack_inner { display: grid; grid-template-rows: auto 1fr; row-gap: clamp(24px, 4.6vh, 50px); height: 100%; padding-top: clamp(80px, 11vh, 120px); padding-bottom: clamp(24px, 5vh, 60px); }
+.stack_pin { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100svh; overflow: clip; }
+/* ref .stack_pin .inner: padding 40px pad, row-gap 50px — 시각 영역이 핀 높이를 채워 아래 빈 띠가 생기지 않도록 */
+.stack_inner { display: grid; grid-template-rows: auto minmax(0, 1fr); row-gap: 50px; height: 100%; padding-top: 40px; padding-bottom: 40px; }
 .stack_head { text-align: center; }
 .stack_head .section_title { max-width: 1000px; margin: 0 auto; font-size: 36px; }
 .stack_head .desc { margin-top: 24px; font-size: 18px; }
-.stack_body { display: grid; grid-template-columns: minmax(0, 326px) minmax(0, 1fr) minmax(0, 326px); column-gap: 60px; align-items: center; min-height: 0; }
+.stack_body { display: grid; grid-template-columns: minmax(0, 326px) minmax(0, 1fr) minmax(0, 326px); grid-template-rows: minmax(0, 1fr); column-gap: 60px; align-items: center; min-height: 0; }
 .stack_steps { --marker: clamp(10px, 0.84vw, 16px); justify-self: end; width: max-content; max-width: 100%; transition: opacity 0.5s, visibility 0.5s; }
 .stack_steps li { position: relative; display: flex; align-items: center; min-height: 54px; padding-left: 45px; color: rgba(255, 255, 255, 0.24); font-size: 17px; line-height: 1.3; transition: color 0.2s ease; }
 .stack_steps li::before { content: ''; position: absolute; z-index: 1; top: 50%; left: 0; width: var(--marker); height: var(--marker); border: 1px solid rgba(255, 255, 255, 0.24); background-color: #000; transform: translateY(-50%) scaleY(0.7) rotate(45deg); transition: border-color 0.2s ease, background-color 0.2s ease; }
 .stack_steps li:not(:last-child)::after { content: ''; position: absolute; top: 50%; bottom: -50%; left: calc(var(--marker) / 2); border-left: 1px dotted rgba(255, 255, 255, 0.24); }
 .stack_steps li.on { color: #fff; }
 .stack_steps li.on::before { border-color: #fff; background-color: #fff; }
-.stack_visual { position: relative; height: min(64svh, 680px); min-height: 300px; }
+.stack_visual { position: relative; align-self: stretch; min-height: 300px; }
 .stack_visual canvas { position: absolute !important; inset: 0; }
 .stack_fallback { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1200px; }
 .stack_fallback span { grid-area: 1 / 1; width: min(38vh, 300px); aspect-ratio: 1; background: radial-gradient(circle at 50% 50%, var(--mint), var(--teal) 55%, #0a2a36); transform: rotateX(58deg) rotateZ(45deg) translateZ(calc((var(--i) - 2) * 34px)); opacity: 0.2; transition: opacity 0.5s; }
@@ -237,12 +238,17 @@ strong { font-weight: 700; }
 .news .btn_box { display: none; }
 
 /* ---------- CTA + Footer (ref .footer) ---------- */
-.site_footer { position: relative; background: linear-gradient(180deg, #000, var(--navy) 94.78%); }
-.cta { padding: clamp(70px, 7.2917vw, 140px) 0 0; }
+.site_footer { background: linear-gradient(180deg, #000, var(--navy) 94.78%); }
+/* ref .container{position:relative;z-index:5;background:#000} — 본문이 고정 푸터 위를 덮고 스크롤로 걷혀 올라갑니다 */
+.main { position: relative; z-index: 5; background-color: #000; }
+.footer_inner { position: fixed; inset: auto 0 0; max-width: 1920px; margin: 0 auto; padding: clamp(70px, 7.2917vw, 140px) var(--pad) clamp(25px, 2.6042vw, 50px); }
+.footer_space { position: relative; height: var(--footer-height); }
+.site_footer.is_unpinned .footer_inner { position: relative; inset: auto; }
+.site_footer.is_unpinned .footer_space { display: none; }
+.cta_box { margin: 0 auto; }
 .footer_title { font-weight: 400; margin-bottom: clamp(16.02px, 1.5625vw, 30px); font-size: clamp(19.22px, 1.875vw, 36px); line-height: 1.5; letter-spacing: -0.02em; }
 .cta .btn_link { height: clamp(26.69px, 2.604167vw, 50px); min-width: clamp(80.08px, 7.8125vw, 150px); padding: 0 clamp(4.5px, -0.6429px + 0.5022vw, 9px); gap: clamp(4px, 0.5714px + 0.3348vw, 7px); font-size: clamp(14px, 9.4286px + 0.4464vw, 18px); }
 .cta .btn_link::after { font-size: 0.9em; }
-.footer_main { padding-bottom: clamp(25px, 2.6042vw, 50px); max-width: none; }
 .btn_top { position: absolute; right: 0; top: -100px; width: 60px; height: 60px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.06); font-size: 20px; transition: background 0.3s, color 0.3s, border-color 0.3s; }
 .btn_top:hover { background: #fff; color: #000; border-color: #fff; }
 
@@ -265,9 +271,8 @@ strong { font-weight: 700; }
   .header_btns { margin-left: 0; }
   .menu_btn { display: block; }
   .spot_inner { align-items: center; padding: 20px 16px; }
-  .spot_box { text-align: center; }
   .spot_title .mask { width: max-content; margin: 0 auto; }
-  .spot_desc { margin: 14px auto 0; font-size: 22px; line-height: 32px; justify-content: center; }
+  .spot_desc { margin: 14px auto 0; font-size: 22px; line-height: 32px; }
   .section_intro .inner { padding: 140px 16px 100px; }
   .intro_text { font-size: 22px; line-height: 32px; }
   .vision_list { margin-top: 20px; flex-direction: column; gap: 16px; }
@@ -321,10 +326,9 @@ strong { font-weight: 700; }
   .label_item { margin: 3px; padding: 6px 10px; font-size: 12px; }
   .news .btn_box { display: block; margin-top: 40px; text-align: right; }
   .site_footer { background: linear-gradient(180deg, #000, var(--navy) 56.38%); }
-  .cta { padding: 31px 0 0; }
+  .footer_inner { padding: 31px 16px 26px; }
   .footer_title { margin-bottom: 20px; font-size: 22px; line-height: 32px; }
   .cta .btn_link { height: 41px; min-width: 122px; font-size: 14px; padding: 0 9px; gap: 4px; }
-  .footer_main { padding-bottom: 26px; }
   .btn_top { top: -60px; width: 40px; height: 40px; font-size: 16px; }
 }
 

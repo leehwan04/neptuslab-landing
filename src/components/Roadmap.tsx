@@ -19,37 +19,61 @@ export default function Roadmap() {
 
   useLayoutEffect(() => {
     if (staticMode()) return
+    let tl: gsap.core.Timeline | null = null
     const ctx = gsap.context(() => {
-      // 핀 없이, 그래프가 화면에 들어오는 동안 스크롤에 맞춰 순서대로 그려집니다.
-      // 글로우는 SVG 변환 대신 CSS 변수(--g)로 스케일·투명도를 제어합니다 (transform-box: view-box).
-      // (기본 CSS 상태가 완성 상태이므로 트리거 밖에서도 빈 그래프가 되지 않습니다)
-      const tl = gsap.timeline({
-        defaults: { ease: 'power2.out' },
-        scrollTrigger: { trigger: '.graph_visual', start: 'top 92%', end: 'bottom 55%', scrub: 0.6 }
-      })
-      tl.fromTo('.graph_frame', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0)
-        .fromTo('.glow_1', { '--g': 0 }, { '--g': 1, duration: 1.6 }, 0.1)
-        .fromTo('.step_01 .phase', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 0.1)
-      BARS.forEach((_, i) => {
-        const at = 0.25 + i * 0.45
-        tl.fromTo(`.capacity_${i} .shape`, { scale: 0 }, { scale: 1, duration: 0.8, transformOrigin: '0% 100%' }, at)
-          .fromTo(`.capacity_${i} .label`, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, at + 0.5)
-          .fromTo(`.year_label_${i}`, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, at + 0.4)
-      })
-      tl.fromTo('.step_02 .split', { scaleY: 0 }, { scaleY: 1, duration: 0.6, transformOrigin: '50% 100%' }, 1.3)
-        .fromTo('.step_02 .phase', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 1.5)
-        .fromTo('.glow_2', { '--g': 0 }, { '--g': 1, duration: 1.6 }, 1.4)
-        .fromTo('.step_02 .label', { opacity: 0, y: 12, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, transformOrigin: '0% 100%' }, 1.8)
-        .fromTo('.year_label_3', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, 1.6)
-        .fromTo('.year_label_4', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, 2.1)
-      // 완성 후 PHASE 2 글로우의 느린 호흡(무한 루프 → Reduced Motion에서는 CSS로 정지)
-      ScrollTrigger.create({ trigger: '.graph_visual', start: 'bottom 60%', end: 'bottom top', toggleClass: { targets: root.current, className: 'is_live' } })
+      try {
+        // ref section_expansion: 화면 진입 시 is_active 로 한 번 재생되는 시간 기반 연출(스크롤 스크럽 아님).
+        // 값은 ref의 transition delay/duration(초)을 그대로 쓰고 --graph_time_scale(.4)을 timeScale(2.5)로 적용합니다.
+        // Reduced Motion에서도 재생합니다. 기본 CSS는 완성 상태이며, 아래에서 진입 전일 때만 초기 상태로 되돌립니다.
+        const E = 'power3.out' // ≈ cubic-bezier(.2,.7,.2,1)
+        const rise = (sel: string, at: number, d = 0.9) =>
+          tl!.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: d, ease: E }, at)
+        tl = gsap.timeline({ paused: true })
+        tl.fromTo('.graph_frame', { opacity: 0 }, { opacity: 1, duration: 0.9, ease: 'none' }, 0)
+          .fromTo('.glow_1', { '--g': 0 }, { '--g': 1, duration: 2.4, ease: E }, 0.3)
+        rise('.step_01 .phase', 0.1)
+        BARS.forEach((_, i) => {
+          const at = 0.2 + i * 0.5 // ref --step_delay .2s / .7s
+          tl!.fromTo(`.capacity_${i} .shape`, { scale: 0 }, { scale: 1, duration: 1.3, ease: E, transformOrigin: '0% 100%' }, at)
+          rise(`.capacity_${i} .label`, at + 0.8)
+          rise(`.year_label_${i}`, at + 0.4)
+        })
+        tl.fromTo('.step_02 .split', { scaleY: 0 }, { scaleY: 1, duration: 0.9, ease: E, transformOrigin: '50% 100%' }, 1.2)
+          .fromTo('.glow_2', { '--g': 0 }, { '--g': 1, duration: 2.6, ease: E }, 1.4)
+        rise('.step_02 .phase', 1.5)
+        rise('.year_label_3', 1.5)
+        tl.fromTo('.step_02 .label', { opacity: 0, y: 12, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 1.4, ease: E, transformOrigin: '0% 100%' }, 1.9)
+        rise('.year_label_4', 2)
+        // 완성 후 PHASE 2 글로우의 느린 호흡 (ref: 4s * time scale 뒤 무한 alternate)
+        tl.call(() => root.current?.classList.add('is_live'), undefined, 4)
+        tl.timeScale(2.5)
+        const reset = () => { tl!.pause(0); root.current?.classList.remove('is_live') }
+        const st = ScrollTrigger.create({
+          trigger: '.graph_visual',
+          start: 'top 80%',
+          onEnter: () => tl!.restart(),
+          onEnterBack: () => { if (tl!.progress() === 0) tl!.restart() },
+          onLeaveBack: reset
+        })
+        // 이미 지나온 위치(새로고침·해시 이동)에서 열리면 완성 상태로 둡니다. 그 외(아직 아래)는 초기 상태로 대기.
+        if (st.progress > 0 || window.scrollY > st.start) tl.progress(1)
+        else tl.pause(0)
+      } catch (e) {
+        tl?.progress(1)
+        console.warn('[roadmap] motion disabled', e)
+      }
       gsap.from('.title_box > *', {
         yPercent: 50, opacity: 0, stagger: 0.1, duration: 1, ease: 'expo.out',
         scrollTrigger: { trigger: root.current, start: 'top 80%', toggleActions: 'play none none reverse' }
       })
     }, root)
-    return () => ctx.revert()
+    // 안전장치: 트리거 위치 계산이 어긋나도 그래프가 보이는데 비어 있는 상태로 남지 않게 합니다.
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && tl && tl.progress() === 0 && !tl.isActive()) tl.restart()
+    }, { threshold: 0.35 })
+    const g = root.current?.querySelector('.graph_visual')
+    if (g) io.observe(g)
+    return () => { io.disconnect(); ctx.revert() }
   }, [])
 
   return (

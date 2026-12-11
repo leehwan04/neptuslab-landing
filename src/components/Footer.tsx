@@ -1,11 +1,31 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { FAMILY_SITES, POLICIES, SITE } from '../data'
-import { gsap, staticMode, scrollToTarget } from '../lib/motion'
+import { gsap, ScrollTrigger, staticMode, scrollToTarget } from '../lib/motion'
 
 export default function Footer() {
   const root = useRef<HTMLElement>(null)
   const fam = useRef<HTMLDivElement>(null)
+  const inner = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
+  const [height, setHeight] = useState(0)
+  const [unpinned, setUnpinned] = useState(false)
+
+  // ref: footer .inner 는 position:fixed, .footer_space 높이 = var(--footer-height) (JS로 측정)
+  // 푸터가 뷰포트보다 높으면 고정 시 위쪽이 잘리므로 그때만 일반 흐름으로 되돌립니다.
+  useLayoutEffect(() => {
+    const el = inner.current
+    if (!el) return
+    const measure = () => {
+      const h = Math.ceil(el.getBoundingClientRect().height)
+      setHeight(h)
+      setUnpinned(h > window.innerHeight)
+    }
+    measure()
+    const ro = new ResizeObserver(() => { measure(); requestAnimationFrame(() => ScrollTrigger.refresh()) })
+    ro.observe(el)
+    window.addEventListener('resize', measure)
+    return () => { ro.disconnect(); window.removeEventListener('resize', measure) }
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -21,32 +41,32 @@ export default function Footer() {
     const ctx = gsap.context(() => {
       gsap.from('.cta .mask > span', {
         yPercent: 110, duration: 1.2, stagger: 0.08, ease: 'expo.out',
-        scrollTrigger: { trigger: '.cta', start: 'top 80%', toggleActions: 'play none none reverse' }
+        scrollTrigger: { trigger: '.footer_space', start: 'top 80%', toggleActions: 'play none none reverse' }
       })
       gsap.from('.cta .btn_link', {
         y: 20, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.2,
-        scrollTrigger: { trigger: '.cta', start: 'top 80%', toggleActions: 'play none none reverse' }
+        scrollTrigger: { trigger: '.footer_space', start: 'top 80%', toggleActions: 'play none none reverse' }
       })
       gsap.fromTo('.footer_wordmark img', { yPercent: 40, clipPath: 'inset(0 0 100% 0)' }, {
         yPercent: 0, clipPath: 'inset(0 0 0% 0)', ease: 'none',
-        scrollTrigger: { trigger: '.footer_wordmark', start: 'top bottom', end: 'bottom 85%', scrub: true }
+        scrollTrigger: { trigger: '.footer_space', start: 'top 35%', end: 'bottom bottom', scrub: true }
       })
     }, root)
     return () => ctx.revert()
   }, [])
 
   return (
-    <footer ref={root} className="site_footer">
-      <section className="cta" aria-labelledby="cta-title">
-        <div className="inner">
+    <footer ref={root} className={`site_footer footer${unpinned ? ' is_unpinned' : ''}`} style={{ '--footer-height': `${height}px` } as React.CSSProperties}>
+      {/* ref .footer_space: 고정된 푸터 높이만큼의 자리 — 본문이 이 위로 올라가며 푸터가 드러납니다 */}
+      <div className="footer_space" aria-hidden />
+      <div className="footer_inner" ref={inner}>
+        <section className="cta cta_box" aria-labelledby="cta-title">
           <h2 id="cta-title" className="footer_title">
             <span className="mask"><span>Ready when you are.</span></span>
             <span className="mask"><span>디지털 서비스의 시작을 <br className="mo_br" />넵터스랩과 함께 준비하세요.</span></span>
           </h2>
           <a className="btn_link" href={`${SITE}/contact`} target="_blank" rel="noopener">CONTACT</a>
-        </div>
-      </section>
-      <div className="footer_main inner">
+        </section>
         <div className="footer_wrap">
           <div className="footer_info">
             <div className="footer_wordmark">
