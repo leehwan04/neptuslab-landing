@@ -1,0 +1,135 @@
+// 기술 스택 레이어 상판 일러스트 (런타임 캔버스 생성, AI 이미지 없음) — 데스크톱 3D 씬과 모바일 카드가 공유
+export const TEAL = '#087F83'
+export const MINT = '#83D5CF'
+
+// 각 레이어 상판에 채워지는 일러스트 (레퍼런스 스택처럼 면 전체를 채운 그래픽, 런타임 생성)
+// 1 EDGE: 방사형 에너지 글로우 · 2 IDENTITY: 다이아몬드 칩 격자 · 3 API: 와이어프레임 그리드
+// 4 CLOUD NATIVE: 도트 매트릭스 · 5 AI: 둥근 다이아몬드 4개
+export function makePlateCanvas(kind: number) {
+  const S = 512
+  const c = document.createElement('canvas')
+  c.width = c.height = S
+  const g = c.getContext('2d')!
+  const base = g.createLinearGradient(0, 0, S, S)
+  base.addColorStop(0, '#0e3a45')
+  base.addColorStop(1, '#0a1f30')
+  g.fillStyle = base
+  g.fillRect(0, 0, S, S)
+  const rnd = mulberry(kind * 97 + 13)
+
+  if (kind === 0) {
+    const r = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S * 0.62)
+    r.addColorStop(0, '#ffffff')
+    r.addColorStop(0.12, '#c8f3ef')
+    r.addColorStop(0.32, MINT)
+    r.addColorStop(0.62, TEAL)
+    r.addColorStop(1, '#0a2a36')
+    g.fillStyle = r
+    g.fillRect(0, 0, S, S)
+    g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 2
+    for (let k = 1; k < 6; k++) { g.beginPath(); g.arc(S / 2, S / 2, k * 46, 0, 7); g.stroke() }
+  } else if (kind === 1) {
+    g.save(); g.translate(S / 2, S / 2); g.rotate(Math.PI / 4)
+    const n = 6, cell = 58, gap = 10, off = -((n * cell + (n - 1) * gap) / 2)
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const d = Math.hypot(i - 2.5, j - 2.5)
+      const lum = Math.max(0, 1 - d / 4)
+      const gr = g.createLinearGradient(0, 0, cell, cell)
+      gr.addColorStop(0, `rgba(131,213,207,${0.35 + lum * 0.65})`)
+      gr.addColorStop(1, `rgba(8,127,131,${0.5 + lum * 0.5})`)
+      g.fillStyle = gr
+      g.save(); g.translate(off + i * (cell + gap), off + j * (cell + gap)); g.fillRect(0, 0, cell, cell); g.restore()
+    }
+    g.restore()
+    glow(g, S / 2, S / 2, 150, '#ffffff')
+  } else if (kind === 2) {
+    const r = g.createRadialGradient(S / 2, S / 2, 20, S / 2, S / 2, S * 0.7)
+    r.addColorStop(0, 'rgba(131,213,207,.55)'); r.addColorStop(1, 'rgba(8,127,131,.25)')
+    g.fillStyle = r; g.fillRect(0, 0, S, S)
+    g.strokeStyle = 'rgba(220,250,247,.75)'; g.lineWidth = 2
+    for (let i = 0; i <= S; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(S, i); g.stroke() }
+    g.fillStyle = '#ffffff'
+    for (let k = 0; k < 18; k++) { const x = Math.floor(rnd() * 16) * 32, y = Math.floor(rnd() * 16) * 32; g.fillRect(x - 4, y - 4, 8, 8) }
+  } else if (kind === 3) {
+    g.fillStyle = '#0b2f3a'; g.fillRect(0, 0, S, S)
+    for (let x = 16; x < S; x += 24) for (let y = 16; y < S; y += 24) {
+      const d = Math.hypot(x - S / 2, y - S / 2) / (S / 2)
+      const a = Math.max(0.25, 1 - d * 0.75)
+      g.fillStyle = `rgba(131,213,207,${a})`
+      g.beginPath(); g.arc(x, y, 5.5 + (1 - d) * 2.5, 0, 7); g.fill()
+    }
+  } else {
+    const r = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S * 0.7)
+    r.addColorStop(0, 'rgba(131,213,207,.45)'); r.addColorStop(1, 'rgba(10,42,54,1)')
+    g.fillStyle = r; g.fillRect(0, 0, S, S)
+    const pts = [[S * 0.5, S * 0.27], [S * 0.73, S * 0.5], [S * 0.5, S * 0.73], [S * 0.27, S * 0.5]]
+    pts.forEach(([x, y], i) => {
+      g.save(); g.translate(x, y); g.rotate(Math.PI / 4)
+      const gr = g.createLinearGradient(-70, -70, 70, 70)
+      gr.addColorStop(0, i % 2 ? '#ffffff' : '#c8f3ef'); gr.addColorStop(1, i % 2 ? MINT : TEAL)
+      g.fillStyle = gr
+      roundRect(g, -62, -62, 124, 124, 26); g.fill()
+      g.restore()
+    })
+  }
+  g.strokeStyle = 'rgba(201,209,222,.55)'; g.lineWidth = 3; g.strokeRect(1.5, 1.5, S - 3, S - 3)
+  return c
+}
+
+function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  g.beginPath()
+  g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r)
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath()
+}
+
+function glow(g: CanvasRenderingContext2D, x: number, y: number, r: number, color: string) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r)
+  gr.addColorStop(0, color + 'cc'); gr.addColorStop(1, color + '00')
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill()
+}
+
+function mulberry(a: number) {
+  return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
+}
+
+
+// 모바일 카드용 정지 이미지: 등각 스택 중 해당 레이어만 채운 상판으로 표시 (ref m_stack_0n 대응)
+export function makeLayerCard(active: number, W = 750, H = 972) {
+  const c = document.createElement('canvas')
+  c.width = W; c.height = H
+  const g = c.getContext('2d')!
+  const cx = W / 2, hw = W * 0.4, hh = hw * 0.5, th = W * 0.028, gap = H * 0.13
+  const cyOf = (i: number) => H / 2 + (2 - i) * gap
+  // 아래(1)에서 위(5) 순서로 그려 위 레이어가 앞에 오도록
+  // 비활성 레이어를 먼저(아래→위) 그리고 활성 레이어를 마지막에 그려 겹침 없이 선명하게
+  const order = [0, 1, 2, 3, 4].filter((i) => i !== active).concat(active)
+  for (const i of order) {
+    const on = i === active
+    const cy = cyOf(i) + (on ? -H * 0.02 : 0)
+    const top = [cx, cy - hh], right = [cx + hw, cy], bottom = [cx, cy + hh], left = [cx - hw, cy]
+    g.globalAlpha = on ? 1 : 0.32
+    // 측면 두께
+    g.fillStyle = on ? '#0c4450' : '#0b2a33'
+    g.beginPath(); g.moveTo(left[0], left[1]); g.lineTo(bottom[0], bottom[1]); g.lineTo(bottom[0], bottom[1] + th); g.lineTo(left[0], left[1] + th); g.closePath(); g.fill()
+    g.fillStyle = on ? '#0f5560' : '#0d3039'
+    g.beginPath(); g.moveTo(right[0], right[1]); g.lineTo(bottom[0], bottom[1]); g.lineTo(bottom[0], bottom[1] + th); g.lineTo(right[0], right[1] + th); g.closePath(); g.fill()
+    // 상판
+    g.save()
+    g.beginPath(); g.moveTo(top[0], top[1]); g.lineTo(right[0], right[1]); g.lineTo(bottom[0], bottom[1]); g.lineTo(left[0], left[1]); g.closePath()
+    if (on) {
+      g.clip()
+      const S = 512
+      g.setTransform(hw / S, hh / S, -hw / S, hh / S, top[0], top[1])
+      g.drawImage(makePlateCanvas(i), 0, 0)
+      g.setTransform(1, 0, 0, 1, 0, 0)
+    } else {
+      g.fillStyle = 'rgba(12,40,50,.9)'; g.fill()
+    }
+    g.restore()
+    g.strokeStyle = on ? MINT : 'rgba(131,213,207,.5)'; g.lineWidth = on ? 2 : 1.5
+    g.beginPath(); g.moveTo(top[0], top[1]); g.lineTo(right[0], right[1]); g.lineTo(right[0], right[1] + th); g.lineTo(bottom[0], bottom[1] + th); g.lineTo(left[0], left[1] + th); g.lineTo(left[0], left[1]); g.closePath(); g.stroke()
+    g.beginPath(); g.moveTo(left[0], left[1]); g.lineTo(bottom[0], bottom[1]); g.lineTo(right[0], right[1]); g.moveTo(bottom[0], bottom[1]); g.lineTo(bottom[0], bottom[1] + th); g.stroke()
+  }
+  g.globalAlpha = 1
+  return c
+}

@@ -69,7 +69,7 @@ export default function Hero() {
           </h1>
           <p className="spot_desc">
             {DESC.map((w, i) => (
-              <span className="desc_item" key={i}><span className="desc_word">{w}</span></span>
+              <span className="desc_item" key={i}><span className={`desc_word${i === DESC.length - 1 ? ' tint' : ''}`}>{w}</span></span>
             ))}
           </p>
         </div>
