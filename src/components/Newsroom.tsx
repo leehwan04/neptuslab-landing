@@ -24,7 +24,7 @@ export default function Newsroom() {
     <section ref={root} id="newsroom" className="news section" aria-labelledby="news-title">
       <div className="inner">
         <div className="title_box news_head">
-          <h2 id="news-title" className="section_title">넵터스랩의 최신 소식을 전합니다.</h2>
+          <h2 id="news-title" className="section_title" data-no="06" data-label="Newsroom">넵터스랩의 최신 소식을 전합니다.</h2>
           <a className="link_more" href={`${SITE}/updates`} target="_blank" rel="noopener">더 보기</a>
         </div>
         <ul className="news_list">

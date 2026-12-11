@@ -220,6 +220,15 @@ export const NEWS = [
   }
 ]
 
+export const FAMILY_SITES: [string, string, string][] = [
+  ['넵터스랩', '공식 홈페이지', 'https://www.neptuslab.com'],
+  ['NUVIO', '도메인·DNS', 'https://nuvio.kr'],
+  ['NEPTUS Accounts', '통합 계정', 'https://accounts.neptuslab.com'],
+  ['NEPTUS Payments', '결제 관리', 'https://payments.neptuslab.com'],
+  ['LIVNORI', '라이브 스트리밍 · 준비 중', 'https://www.neptuslab.com/services'],
+  ['프로젝트 남정산', '교육', 'https://www.neptuslab.com/education']
+]
+
 export const FOOTER_LINKS = [
   { title: '회사', items: [['회사소개', '/company'], ['미션과 비전', '/company/vision'], ['뉴스룸', '/updates'], ['채용', '/careers']] },
   { title: '사업', items: [['디지털 솔루션', '/services/digital-solutions'], ['누비오', '/services/nuvio'], ['통합 인증', '/technology/identity'], ['프로젝트 남정산', '/education']] },

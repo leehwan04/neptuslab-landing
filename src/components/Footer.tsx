@@ -1,9 +1,20 @@
-import { useLayoutEffect, useRef } from 'react'
-import { FOOTER_LINKS, POLICIES, SITE } from '../data'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { FAMILY_SITES, FOOTER_LINKS, POLICIES, SITE } from '../data'
 import { gsap, staticMode, scrollToTarget } from '../lib/motion'
 
 export default function Footer() {
   const root = useRef<HTMLElement>(null)
+  const fam = useRef<HTMLDivElement>(null)
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: MouseEvent) => { if (fam.current && !fam.current.contains(e.target as Node)) setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey) }
+  }, [open])
 
   useLayoutEffect(() => {
     if (staticMode()) return
@@ -57,6 +68,16 @@ export default function Footer() {
           <div>
             <p className="footer_desc">넵터스랩은 웹사이트, 도메인, 통합 인증과 교육 기술을 만듭니다. 경상남도 남해군을 사업 거점으로 추진합니다.</p>
             <p className="copy">© NEPTUS LAB. All rights reserved.</p>
+          </div>
+          <div className={`family${open ? ' is_open' : ''}`} ref={fam}>
+            <button className="family_btn" aria-expanded={open} aria-controls="family-list" onClick={() => setOpen((v) => !v)}>
+              <span>패밀리 사이트</span><i aria-hidden />
+            </button>
+            <ul id="family-list" className="family_list" hidden={!open}>
+              {FAMILY_SITES.map(([n, d, h]) => (
+                <li key={n}><a href={h} target="_blank" rel="noopener"><b>{n}</b><span>{d}</span><em aria-hidden>↗</em></a></li>
+              ))}
+            </ul>
           </div>
           <ul className="policy">
             {POLICIES.map(([l, h]) => (

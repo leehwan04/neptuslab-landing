@@ -63,7 +63,7 @@ export default function Technology() {
       <div className={`stack_pin${final ? ' is_final' : ''}`}>
         <div className="inner stack_inner">
           <div className="stack_head title_box">
-            <h2 id="tech-title" className="section_title">넵터스랩의 서비스는 다섯 개의 기술 계층 위에서 만들어집니다.</h2>
+            <h2 id="tech-title" className="section_title" data-no="04" data-label="Technology">넵터스랩의 서비스는 다섯 개의 기술 계층 위에서 만들어집니다.</h2>
             <p className="desc">각 계층의 현재 상태를 그대로 표기합니다. 준비 중인 기술은 구현 완료로 소개하지 않습니다.</p>
           </div>
 

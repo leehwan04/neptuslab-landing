@@ -78,6 +78,7 @@ export default function Hero() {
       </div>
       <div className="spot_meta">
         <span>디지털 솔루션 · 도메인 · 통합 인증 · 교육 기술</span>
+        <span className="spot_coord">34.84°N 127.89°E · NAMHAE, KR</span>
         <button className="scroll_hint" onClick={() => scrollToTarget('#manifesto')} aria-label="다음 섹션으로">
           <span>SCROLL</span><i />
         </button>

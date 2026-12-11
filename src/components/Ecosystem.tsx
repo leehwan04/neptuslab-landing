@@ -75,7 +75,7 @@ export default function Ecosystem() {
       <div className="eco_pin">
         <div className="inner eco_grid">
           <div className="eco_text">
-            <h2 id="eco-title" className="section_title">하나의 계정 위에서<br />연결되는 서비스 생태계</h2>
+            <h2 id="eco-title" className="section_title" data-no="03" data-label="Ecosystem">하나의 계정 위에서<br />연결되는 서비스 생태계</h2>
             <p className="desc">NEPTUS Accounts를 중심으로 도메인, 결제, 라이브 스트리밍, 교육 서비스가 같은 인증과 청구 구조를 공유하도록 설계합니다.</p>
 
             <ol className="eco_steps" aria-label="생태계 서비스">
