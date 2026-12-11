@@ -70,7 +70,7 @@ export default function Roadmap() {
       <div className="inner">
         <div className="title_box">
           <h2 id="roadmap-title" className="section_title">작은 단위로 검증하며 단계적으로 성장합니다.</h2>
-          <p className="desc">출범에서 서비스 확장, 지역 교육 협력으로 한 단계씩 넓혀 갑니다.<br />추진 계획이며 출시 일정과 협력 관계는 확정되지 않았습니다.</p>
+          <p className="desc">출범에서 서비스 확장, 지역 교육 협력으로 한 단계씩 넓혀 갑니다.</p>
         </div>
 
         <div className="expansion_graph grow_graph">

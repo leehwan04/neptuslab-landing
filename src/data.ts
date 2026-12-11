@@ -39,7 +39,7 @@ export const VISION_CARDS = [
 
 // 가로 패널 3장 (레퍼런스 CAPACITY / OPERATION / INDUSTRY 구성에 대응)
 // '명확한 정보' 원칙은 섹션 제목에 통합했습니다.
-export const VALUES_TITLE = ['실제 문제 해결, 책임 있는 운영, 검증 가능한 기술.', '준비 중인 서비스는 현재 상태를 그대로 알립니다.']
+export const VALUES_TITLE = ['실제 문제 해결, 책임 있는 운영, 검증 가능한 기술.', '개인과 소규모 조직의 아이디어를 서비스로 만듭니다.']
 
 export const VALUES = [
   {
@@ -169,7 +169,7 @@ export const TECH_LAYERS = [
     key: 'CLOUD NATIVE',
     title: '클라우드 네이티브 아키텍처',
     en: 'Cloud-native Architecture',
-    points: ['서버리스·엣지 런타임 기반의 웹 서비스 운영', '신규 클라우드 상품 개발은 보류']
+    points: ['서버리스·엣지 런타임 기반의 웹 서비스 운영', '안정적인 배포와 운영 자동화']
   },
   {
     no: 5,
@@ -237,7 +237,7 @@ export const BUSINESS_INFO: [string, string][] = [
   ['상호', '넵터스랩 (NEPTUS LAB)'],
   ['대표', '이지환'],
   ['사업자등록번호', '132-30-02113'],
-  ['주소', '경상남도 남해군 남해읍 화전로78번가길 25-10, 창생센터 2호']
+  ['주소', '경상남도 남해군 남해읍 화전로78번가길 25-10, 2호 넵터스랩']
 ]
 
 export const POLICIES = [
