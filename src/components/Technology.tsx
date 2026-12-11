@@ -91,7 +91,7 @@ export default function Technology() {
               )}
               <ul ref={callouts} className="stack_callouts" aria-hidden={!final}>
                 {[...TECH_LAYERS].reverse().map((l, i) => (
-                  <li key={l.key} data-i={l.no - 1} className={i % 2 ? 'right' : 'left'} style={{ '--i': i } as React.CSSProperties}>
+                  <li key={l.key} data-i={l.no - 1} className={i % 2 ? 'right' : 'left'} style={{ '--i': i, '--y': `${16 + i * 17}%` } as React.CSSProperties}>
                     <b>L{l.no}</b> {l.title}
                     <em>{l.status}</em>
                   </li>
