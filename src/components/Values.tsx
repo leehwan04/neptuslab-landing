@@ -44,7 +44,7 @@ export default function Values() {
           ease: 'none',
           scrollTrigger: { trigger: item, containerAnimation: pan, start: 'left right', end: 'right left', scrub: true }
         })
-        gsap.from(item.querySelectorAll('.info_box > *'), {
+        gsap.from(item.querySelectorAll('.info_box > *:not(.tab_panel)'), {
           yPercent: 60,
           opacity: 0,
           stagger: 0.06,
@@ -78,39 +78,40 @@ export default function Values() {
         <ul ref={track} className="values_track">
           {VALUES.map((v) => (
             <li className={`values_item${v.tabs ? ' has_tabs' : ''}`} key={v.en} aria-label={v.label}>
+              <div className="values_text">
+                <div className="info_box">
+                  <strong className="label">{v.en}</strong>
+                  <h3 className="title">{v.title}</h3>
+                  <p className="info_text">{v.body}</p>
+                </div>
+                {v.tabs && (
+                  <div className="values_tabs info_box">
+                    <ul className="tab_list" role="tablist" aria-label={v.label}>
+                      {v.tabs.map((t, ti) => (
+                        <li key={t.t} role="tab" tabIndex={0} aria-selected={tab === ti} className={`tab_item${tab === ti ? ' on' : ''}`}
+                          onClick={() => setTab(ti)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setTab(ti)}>
+                          {t.t}
+                          <span className="tab_bar" aria-hidden>
+                            <span
+                              key={`${tab}-${inView}`}
+                              className={`tab_progress${auto && inView && tab === ti ? ' run' : ''}`}
+                              style={{ animationDuration: `${TAB_MS}ms` }}
+                              onAnimationEnd={next}
+                            />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="tab_panel" role="tabpanel" key={tab}>{v.tabs[tab].b}</p>
+                  </div>
+                )}
+              </div>
               <div className="media">
                 {v.tabs
                   ? v.tabs.map((t, ti) => (
                       <img key={t.t} className={`bg${tab === ti ? ' on' : ''}`} src={t.image} alt="" loading="lazy" decoding="async" width="1280" height="800" />
                     ))
                   : <img className="bg on" src={v.image} alt="" loading="lazy" decoding="async" width="1280" height="800" />}
-              </div>
-              <div className="shade" />
-              {v.tabs && (
-                <ul className="tab_list" role="tablist" aria-label={v.label}>
-                  {v.tabs.map((t, ti) => (
-                    <li key={t.t} role="tab" tabIndex={0} aria-selected={tab === ti} className={`tab_item${tab === ti ? ' on' : ''}`}
-                      onClick={() => setTab(ti)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setTab(ti)}>
-                      {t.t}
-                      <span className="tab_bar" aria-hidden>
-                        <span
-                          key={`${tab}-${inView}`}
-                          className={`tab_progress${auto && inView && tab === ti ? ' run' : ''}`}
-                          style={{ animationDuration: `${TAB_MS}ms` }}
-                          onAnimationEnd={next}
-                        />
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <div className="info_box">
-                <div className="title_box">
-                  <strong className="label">{v.en}</strong>
-                  <span className="title">{v.title}</span>
-                </div>
-                <p className="info_text">{v.body}</p>
-                {v.tabs && <p className="tab_panel" role="tabpanel" key={tab}>{v.tabs[tab].b}</p>}
               </div>
             </li>
           ))}

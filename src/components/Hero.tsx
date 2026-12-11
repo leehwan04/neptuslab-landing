@@ -27,6 +27,7 @@ export default function Hero() {
       if (reduced) return
       const intro = gsap.timeline({ defaults: { ease: 'expo.out' } })
       intro.from('.spot_title .mask > span', { yPercent: 112, duration: 1.6, stagger: 0.12 }, 0.15)
+        .from('.spot_rule', { scaleX: 0, duration: 1.2, ease: 'expo.inOut' }, 0.55)
         .from('.spot_desc .desc_word', { yPercent: 100, opacity: 0, filter: 'blur(6px)', duration: 1.1, stagger: 0.09 }, 0.7)
 
       // 스크롤 연동: 대형 타이틀 축소·이동, 카메라 이동, 오버레이 암전
@@ -39,8 +40,10 @@ export default function Hero() {
           onUpdate: (s) => (progress.current = s.progress)
         }
       })
-        .to('.spot_title .l1', { scale: 0.84, yPercent: -18, ease: 'none' }, 0)
-        .to('.spot_title .l2', { xPercent: 22, yPercent: -30, ease: 'none' }, 0)
+        .to('.spot_title', { scale: 0.86, yPercent: -22, ease: 'none' }, 0)
+        .to('.spot_title .l1', { xPercent: -4, ease: 'none' }, 0)
+        .to('.spot_title .l2', { xPercent: 4, ease: 'none' }, 0)
+        .to('.spot_rule', { scaleX: 3, opacity: 0, ease: 'none' }, 0)
         .to('.spot_desc', { yPercent: -60, opacity: 0, ease: 'none' }, 0)
         .to('.spot_dim', { opacity: 0.85, ease: 'none' }, 0)
     }, root)
@@ -59,6 +62,7 @@ export default function Hero() {
         ) : (
           <div className="spot_fallback" />
         )}
+        <div className="spot_vignette" />
         <div className="spot_dim" />
       </div>
       <div className="spot_inner">
@@ -67,6 +71,7 @@ export default function Hero() {
             <span className="mask l1"><span>NEPTUS</span></span>
             <span className="mask l2"><span>LAB</span></span>
           </h1>
+          <span className="spot_rule" aria-hidden />
           <p className="spot_desc">
             {DESC.map((w, i) => (
               <span className="desc_item" key={i}><span className={`desc_word${i === DESC.length - 1 ? ' tint' : ''}`}>{w}</span></span>

@@ -137,7 +137,7 @@ function Globe({ progress }: { progress: Props['progress'] }) {
     g.rotation.x = 0.35 + p * 0.6
     const s = 1 + p * 0.5
     g.scale.setScalar(s)
-    g.position.set(7.5 - p * 4, 3.2 + p * 0.5, -12 + p * 3)
+    g.position.set(0, -2.1 + p * 1.6, -13 + p * 3)
   })
   return (
     <group ref={ref}>
@@ -155,7 +155,7 @@ export default function HeroScene({ progress, active }: Props) {
       frameloop={active ? 'always' : 'never'}
       gl={{ antialias: false, alpha: false, powerPreference: 'high-performance' }}
       camera={{ fov: 50, near: 0.1, far: 60, position: [0, 3.4, 9] }}
-      onCreated={({ gl }) => gl.setClearColor('#070912')}
+      onCreated={({ gl }) => gl.setClearColor('#0a0e1a')}
       aria-hidden
     >
       <Field progress={progress} />

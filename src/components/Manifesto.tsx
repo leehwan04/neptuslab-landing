@@ -2,6 +2,14 @@ import { useLayoutEffect, useRef } from 'react'
 import { MANIFESTO } from '../data'
 import { gsap, staticMode } from '../lib/motion'
 
+// 각 줄의 핵심 구절(data.ts 문장 그대로의 일부)을 민트로 강조합니다.
+const KEY = ['NEPTUS LAB', '복잡한 준비 과정', '자신의 문제에 집중', '그 기반을 만듭니다']
+function mark(line: string, key?: string) {
+  const at = key ? line.indexOf(key) : -1
+  if (at < 0) return line
+  return <>{line.slice(0, at)}<mark>{key}</mark>{line.slice(at + key!.length)}</>
+}
+
 // 레퍼런스 section_intro: 4개 문단, 첫 줄은 밝게 고정하고 나머지 줄이 스크롤에 따라 한 줄씩 드러납니다.
 export default function Manifesto() {
   const root = useRef<HTMLElement>(null)
@@ -29,7 +37,7 @@ export default function Manifesto() {
       <div className="inner">
         <div className="intro_text">
           {MANIFESTO.map((l, i) => (
-            <p key={l} className={i === 0 ? 'lead' : undefined}>{l}</p>
+            <p key={l} className={i === 0 ? 'lead' : undefined}>{mark(l, KEY[i])}</p>
           ))}
         </div>
       </div>
