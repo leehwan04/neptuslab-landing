@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion, scrollToTarget } from '../lib/motion'
+import { hasWebGL, SceneBoundary } from '../lib/webgl'
 
 const HeroScene = lazy(() => import('./HeroScene'))
 
@@ -13,12 +14,7 @@ export default function Hero() {
 
   useEffect(() => {
     // WebGL 지원 시에만 3D 씬을 지연 로드
-    try {
-      const c = document.createElement('canvas')
-      setWebgl(!!(c.getContext('webgl2') || c.getContext('webgl')))
-    } catch {
-      setWebgl(false)
-    }
+    setWebgl(hasWebGL())
     const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '0px' })
     io.observe(root.current!)
     return () => io.disconnect()
@@ -56,9 +52,11 @@ export default function Hero() {
     <section ref={root} id="top" className="spot" aria-labelledby="spot-title">
       <div className="spot_bg" aria-hidden>
         {webgl ? (
-          <Suspense fallback={null}>
-            <HeroScene progress={progress} active={active} />
-          </Suspense>
+          <SceneBoundary fallback={<div className="spot_fallback" />}>
+            <Suspense fallback={null}>
+              <HeroScene progress={progress} active={active} />
+            </Suspense>
+          </SceneBoundary>
         ) : (
           <div className="spot_fallback" />
         )}

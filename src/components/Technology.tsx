@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { TECH_LAYERS } from '../data'
 import { gsap, prefersReducedMotion } from '../lib/motion'
+import { hasWebGL, SceneBoundary } from '../lib/webgl'
 
 const TechScene = lazy(() => import('./TechScene'))
 
@@ -11,8 +12,10 @@ export default function Technology() {
   const [step, setStep] = useState(0)
   const [final, setFinal] = useState(false)
   const [active, setActive] = useState(false)
+  const [webgl, setWebgl] = useState(true)
 
   useEffect(() => {
+    setWebgl(hasWebGL())
     const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '200px' })
     io.observe(root.current!)
     return () => io.disconnect()
@@ -77,9 +80,15 @@ export default function Technology() {
             </ol>
 
             <div className="stack_visual">
-              <Suspense fallback={null}>
-                <TechScene progress={progress} active={active} callouts={callouts} />
-              </Suspense>
+              {webgl ? (
+                <SceneBoundary fallback={<StackFallback step={step} final={final} />}>
+                  <Suspense fallback={null}>
+                    <TechScene progress={progress} active={active} callouts={callouts} />
+                  </Suspense>
+                </SceneBoundary>
+              ) : (
+                <StackFallback step={step} final={final} />
+              )}
               <ul ref={callouts} className="stack_callouts" aria-hidden={!final}>
                 {[...TECH_LAYERS].reverse().map((l, i) => (
                   <li key={l.key} data-i={l.no - 1} className={i % 2 ? 'right' : 'left'} style={{ '--i': i } as React.CSSProperties}>
@@ -105,5 +114,16 @@ export default function Technology() {
         </div>
       </div>
     </section>
+  )
+}
+
+// WebGL을 사용할 수 없는 환경을 위한 CSS 등각 스택
+function StackFallback({ step, final }: { step: number; final: boolean }) {
+  return (
+    <div className={`stack_fallback${final ? ' is_final' : ''}`} aria-hidden>
+      {TECH_LAYERS.map((l, i) => (
+        <span key={l.key} className={i === step ? 'on' : ''} style={{ '--i': i } as React.CSSProperties} />
+      ))}
+    </div>
   )
 }

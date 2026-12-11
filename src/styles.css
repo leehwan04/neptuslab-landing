@@ -191,6 +191,10 @@ h1, h2, h3, p { margin: 0; font-weight: 400; }
 .stack_steps li.done::before { border-color: var(--mint); }
 .stack_visual { position: relative; height: min(64svh, 680px); min-height: 300px; }
 .stack_visual canvas { position: absolute !important; inset: 0; }
+.stack_fallback { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1200px; }
+.stack_fallback span { grid-area: 1 / 1; width: min(38vh, 300px); aspect-ratio: 1; border: 1px solid var(--mint); background: linear-gradient(135deg, #0c1424, var(--navy)); transform: rotateX(58deg) rotateZ(45deg) translateZ(calc((var(--i) - 2) * 34px)); opacity: 0.25; transition: opacity 0.5s, background 0.5s; }
+.stack_fallback span.on, .stack_fallback.is_final span { opacity: 1; }
+.stack_fallback span.on { background: radial-gradient(circle at 60% 40%, rgba(131, 213, 207, 0.55), rgba(8, 127, 131, 0.3) 45%, var(--navy)); }
 .stack_info_in { animation: rise 0.7s var(--ease); }
 .stack_no { font-size: 14px; color: var(--mint); letter-spacing: 0.06em; }
 .stack_no b { font-weight: 600; margin-left: 4px; }
