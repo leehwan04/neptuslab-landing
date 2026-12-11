@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { SERVICES } from '../data'
-import { gsap, prefersReducedMotion } from '../lib/motion'
+import { gsap, staticMode } from '../lib/motion'
 
 const POS: Record<string, [number, number]> = {
   accounts: [400, 400],
@@ -33,7 +33,7 @@ function curve(a: [number, number], b: [number, number]) {
 export default function Ecosystem() {
   const root = useRef<HTMLElement>(null)
   const [step, setStep] = useState(0)
-  const reduced = typeof window !== 'undefined' && prefersReducedMotion()
+  const reduced = typeof window !== 'undefined' && staticMode()
 
   useLayoutEffect(() => {
     if (reduced) {

@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef } from 'react'
 import { VISION_CARDS } from '../data'
-import { gsap, prefersReducedMotion } from '../lib/motion'
+import { gsap, staticMode } from '../lib/motion'
 
 export default function Vision() {
   const root = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) return
+    if (staticMode()) return
     const ctx = gsap.context(() => {
       gsap.from('.section_title .mask > span', {
         yPercent: 110,

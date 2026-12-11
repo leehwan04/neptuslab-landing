@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { gsap, prefersReducedMotion, scrollToTarget } from '../lib/motion'
+import { gsap, staticMode, scrollToTarget } from '../lib/motion'
 import { hasWebGL, SceneBoundary } from '../lib/webgl'
 
 const HeroScene = lazy(() => import('./HeroScene'))
@@ -21,7 +21,7 @@ export default function Hero() {
   }, [])
 
   useLayoutEffect(() => {
-    const reduced = prefersReducedMotion()
+    const reduced = staticMode()
     const ctx = gsap.context(() => {
       if (reduced) return
       const intro = gsap.timeline({ defaults: { ease: 'expo.out' } })

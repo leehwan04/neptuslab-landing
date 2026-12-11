@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { VALUES } from '../data'
-import { gsap, prefersReducedMotion, ScrollTrigger } from '../lib/motion'
+import { gsap, staticMode, ScrollTrigger } from '../lib/motion'
 
 export default function Values() {
   const root = useRef<HTMLElement>(null)
@@ -9,7 +9,7 @@ export default function Values() {
   const [current, setCurrent] = useState(0)
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) return
+    if (staticMode()) return
     const mm = gsap.matchMedia()
     mm.add('(min-width: 0px)', () => {
       const distance = () => track.current!.scrollWidth - window.innerWidth + parseFloat(getComputedStyle(track.current!).paddingLeft)

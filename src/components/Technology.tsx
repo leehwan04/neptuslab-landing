@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { TECH_LAYERS } from '../data'
-import { gsap, prefersReducedMotion } from '../lib/motion'
+import { gsap, staticMode } from '../lib/motion'
 import { hasWebGL, SceneBoundary } from '../lib/webgl'
 
 const TechScene = lazy(() => import('./TechScene'))
@@ -22,7 +22,7 @@ export default function Technology() {
   }, [])
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) {
+    if (staticMode()) {
       progress.current = 1
       setFinal(true)
       setStep(4)

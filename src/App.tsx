@@ -9,7 +9,8 @@ import Technology from './components/Technology'
 import Roadmap from './components/Roadmap'
 import Newsroom from './components/Newsroom'
 import Footer from './components/Footer'
-import { initSmoothScroll, ScrollTrigger } from './lib/motion'
+import { initSmoothScroll, prefersReducedMotion, ScrollTrigger } from './lib/motion'
+import { hasWebGL } from './lib/webgl'
 
 export default function App() {
   useEffect(() => {
@@ -39,6 +40,9 @@ export default function App() {
         <Newsroom />
       </main>
       <Footer />
+      {typeof window !== 'undefined' && new URLSearchParams(location.search).has('debug') && (
+        <div className="debug">WebGL: {String(hasWebGL())} · reduced-motion: {String(prefersReducedMotion())} · UA: {navigator.userAgent.slice(0, 60)}</div>
+      )}
     </>
   )
 }

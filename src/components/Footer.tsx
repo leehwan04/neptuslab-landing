@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef } from 'react'
 import { FOOTER_LINKS, POLICIES, SITE } from '../data'
-import { gsap, prefersReducedMotion, scrollToTarget } from '../lib/motion'
+import { gsap, staticMode, scrollToTarget } from '../lib/motion'
 
 export default function Footer() {
   const root = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) return
+    if (staticMode()) return
     const ctx = gsap.context(() => {
       // 배경이 블랙 → 파운데이션 네이비로 부드럽게 전환
       gsap.fromTo('.cta', { '--cta-mix': 0 }, {

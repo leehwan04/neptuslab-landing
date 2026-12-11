@@ -323,9 +323,6 @@ html.past_spot .to_top { opacity: 1; transform: none; pointer-events: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .values_pin { height: auto; padding: 80px 0; }
-  .values_track { width: auto; flex-direction: column; padding-right: var(--pad); }
-  .values_item { width: 100%; }
-  .manifesto_line .fill { clip-path: none; }
+  .scroll_hint i, .eco_node.is_active .pulse, .is_live .eco_flow { animation: none; }
 }
+.debug { position: fixed; left: 8px; bottom: 8px; z-index: 3000; padding: 6px 10px; background: #fff; color: #000; font-size: 12px; }

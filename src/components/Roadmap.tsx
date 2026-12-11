@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ROADMAP } from '../data'
-import { gsap, prefersReducedMotion } from '../lib/motion'
+import { gsap, staticMode } from '../lib/motion'
 
 const W = 1728
 const H = 500
@@ -16,7 +16,7 @@ export default function Roadmap() {
   const [cur, setCur] = useState(-1)
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) {
+    if (staticMode()) {
       setCur(ROADMAP.length - 1)
       return
     }

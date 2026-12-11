@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef } from 'react'
 import { MANIFESTO } from '../data'
-import { gsap, prefersReducedMotion } from '../lib/motion'
+import { gsap, staticMode } from '../lib/motion'
 
 export default function Manifesto() {
   const root = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) return
+    if (staticMode()) return
     const ctx = gsap.context(() => {
       // 각 줄이 왼쪽에서 오른쪽으로 마스킹되며 채워지는 스크럽 Reveal
       const tl = gsap.timeline({

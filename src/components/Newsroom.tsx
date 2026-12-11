@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef } from 'react'
 import { NEWS, SITE } from '../data'
-import { gsap, prefersReducedMotion } from '../lib/motion'
+import { gsap, staticMode } from '../lib/motion'
 
 export default function Newsroom() {
   const root = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) return
+    if (staticMode()) return
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: { trigger: '.news_list', start: 'top 85%', end: 'top 35%', scrub: 0.6 }

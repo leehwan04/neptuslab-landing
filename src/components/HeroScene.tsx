@@ -30,7 +30,7 @@ const vertex = /* glsl */ `
 
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
-    float size = 3.0 + vScan * 3.2 + max(h, 0.0) * 1.1;
+    float size = 3.6 + vScan * 3.6 + max(h, 0.0) * 1.3;
     gl_PointSize = size * uPixelRatio * (9.0 / -mv.z);
     vFog = smoothstep(40.0, 4.0, -mv.z);
   }
@@ -51,7 +51,7 @@ const fragment = /* glsl */ `
     float a = smoothstep(0.5, 0.05, d);
     vec3 col = mix(uTeal, uMint, smoothstep(-1.2, 1.4, vH));
     col = mix(col, uMist, vScan * 0.85);
-    gl_FragColor = vec4(col, a * vFog * (0.7 + vScan * 0.3));
+    gl_FragColor = vec4(col, a * vFog * (0.85 + vScan * 0.15));
   }
 `
 
@@ -114,6 +114,39 @@ function Field({ progress }: { progress: Props['progress'] }) {
   return <points geometry={geo} material={mat} frustumCulled={false} />
 }
 
+// 글로벌 엣지 네트워크를 상징하는 와이어프레임 구체 (스크롤에 따라 회전·확대)
+function Globe({ progress }: { progress: Props['progress'] }) {
+  const ref = useRef<THREE.Group>(null)
+  const { lines, dots } = useMemo(() => {
+    const ico = new THREE.IcosahedronGeometry(4.6, 3)
+    const lines = new THREE.LineSegments(
+      new THREE.WireframeGeometry(ico),
+      new THREE.LineBasicMaterial({ color: '#087F83', transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false })
+    )
+    const dots = new THREE.Points(
+      ico,
+      new THREE.PointsMaterial({ color: '#83D5CF', size: 0.09, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })
+    )
+    return { lines, dots }
+  }, [])
+  useFrame((state, dt) => {
+    const g = ref.current
+    if (!g) return
+    const p = progress.current
+    g.rotation.y += Math.min(dt, 0.05) * 0.08
+    g.rotation.x = 0.35 + p * 0.6
+    const s = 1 + p * 0.5
+    g.scale.setScalar(s)
+    g.position.set(7.5 - p * 4, 3.2 + p * 0.5, -12 + p * 3)
+  })
+  return (
+    <group ref={ref}>
+      <primitive object={lines} />
+      <primitive object={dots} />
+    </group>
+  )
+}
+
 export default function HeroScene({ progress, active }: Props) {
   return (
     <Canvas
@@ -126,6 +159,7 @@ export default function HeroScene({ progress, active }: Props) {
       aria-hidden
     >
       <Field progress={progress} />
+      <Globe progress={progress} />
     </Canvas>
   )
 }

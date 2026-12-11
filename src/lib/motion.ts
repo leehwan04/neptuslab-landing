@@ -11,10 +11,15 @@ export const EASE_QUINT = 'power4.out'
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+// 스크롤 연동 연출은 사용자의 스크롤 입력에 직접 반응하므로 Reduced Motion에서도 유지하고,
+// 자동 재생 루프·관성 스크롤만 줄입니다. 완전 정적 모드는 ?static=1 로 확인할 수 있습니다.
+export const staticMode = () =>
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('static')
+
 let lenis: Lenis | null = null
 
 export function initSmoothScroll() {
-  if (prefersReducedMotion()) return null
+  if (prefersReducedMotion() || staticMode()) return null
   lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95, smoothWheel: true })
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((t) => lenis?.raf(t * 1000))
