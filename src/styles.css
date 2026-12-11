@@ -82,7 +82,7 @@ strong { font-weight: 700; }
 .spot_fallback { position: absolute; inset: 0; background: radial-gradient(80% 60% at 70% 80%, rgba(8, 127, 131, 0.5), transparent 70%), var(--bg); }
 .spot_dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 .spot_inner { box-sizing: border-box; display: flex; align-items: center; width: 100%; max-width: 1920px; min-height: inherit; margin: 0 auto; padding: 20px var(--pad); }
-.spot_box { width: 100%; color: #fff; mix-blend-mode: difference; }
+.spot_box { width: 100%; color: #f4f1ea; }
 .spot_title { width: 100%; font-size: clamp(58px, 4.1165px + 14.3689vw, 280px); font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
 .spot_title .mask { position: relative; width: fit-content; white-space: nowrap; padding-bottom: 0; }
 .spot_title .l1 { transform-origin: left center; }
@@ -277,7 +277,7 @@ strong { font-weight: 700; }
   .menu_btn { display: block; }
   .spot_inner { align-items: center; padding: 20px 16px; }
   .spot_title .mask { width: max-content; margin: 0 auto; }
-  .spot_desc { margin: 14px auto 0; font-size: 22px; line-height: 32px; }
+  .spot_desc { margin: 14px auto 0; font-size: 22px; line-height: 32px; justify-content: center; text-align: center; }
   .section_intro .inner { padding: 140px 16px 100px; }
   .intro_text { font-size: 22px; line-height: 32px; }
   .vision_list { margin-top: 20px; flex-direction: column; gap: 16px; }
