@@ -308,6 +308,8 @@ html.past_spot .to_top { opacity: 1; transform: none; pointer-events: auto; }
   .tab_list { gap: 16px; }
   .tab_item { font-size: 14px; }
   .graph_visual { aspect-ratio: 343 / 260; border-radius: 6px; }
+  .stack_callouts { display: none; }
+  .is_final .stack_info { opacity: 1; }
   .graph_label .phase { font-size: 9px; }
   .graph_label strong { font-size: 11px; }
   .graph_years { font-size: 9px; }
