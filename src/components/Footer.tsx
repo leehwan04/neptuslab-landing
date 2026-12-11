@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { FAMILY_SITES, FOOTER_LINKS, POLICIES, SITE } from '../data'
+import { FAMILY_SITES, POLICIES, SITE } from '../data'
 import { gsap, staticMode, scrollToTarget } from '../lib/motion'
 
 export default function Footer() {
@@ -49,42 +49,33 @@ export default function Footer() {
         </div>
       </section>
       <div className="footer_main inner">
-        <nav className="footer_nav" aria-label="사이트 링크">
-          {FOOTER_LINKS.map((g) => (
-            <div key={g.title}>
-              <h3>{g.title}</h3>
-              <ul>
-                {g.items.map(([l, h]) => (
-                  <li key={h}><a href={SITE + h} target="_blank" rel="noopener">{l}</a></li>
+        <div className="footer_wrap">
+          <div className="footer_info">
+            <div className="footer_wordmark">
+              <img src="/brand/neptus-lab_horizontal_white.svg" alt="NEPTUS LAB" width="543" height="100" loading="lazy" />
+            </div>
+            <img className="footer_ko" src="/brand/neptus-lab-ko_horizontal_white.svg" alt="넵터스랩" loading="lazy" />
+          </div>
+          <div className="footer_menu">
+            <div className="footer_service">
+              <span className="corp">© NEPTUS LAB. All rights reserved.</span>
+              <ul className="policy">
+                {POLICIES.map(([l, h]) => (
+                  <li key={h}><a href={SITE + h} target="_blank" rel="noopener">{l}<em aria-hidden>↗</em></a></li>
                 ))}
               </ul>
             </div>
-          ))}
-        </nav>
-        <div className="footer_wordmark">
-          <img src="/brand/neptus-lab_horizontal_white.svg" alt="NEPTUS LAB" width="543" height="100" loading="lazy" />
-        </div>
-        <div className="footer_bottom">
-          <div>
-            <p className="footer_desc">넵터스랩은 웹사이트, 도메인, 통합 인증과 교육 기술을 만듭니다. 경상남도 남해군을 사업 거점으로 추진합니다.</p>
-            <p className="copy">© NEPTUS LAB. All rights reserved.</p>
+            <div className={`family${open ? ' is_open' : ''}`} ref={fam}>
+              <button className="family_btn" aria-expanded={open} aria-controls="family-list" onClick={() => setOpen((v) => !v)}>
+                <span>패밀리 사이트</span><i aria-hidden />
+              </button>
+              <ul id="family-list" className="family_list" hidden={!open}>
+                {FAMILY_SITES.map(([n, d, h]) => (
+                  <li key={n}><a href={h} target="_blank" rel="noopener"><b>{n}</b><span>{d}</span><em aria-hidden>↗</em></a></li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className={`family${open ? ' is_open' : ''}`} ref={fam}>
-            <button className="family_btn" aria-expanded={open} aria-controls="family-list" onClick={() => setOpen((v) => !v)}>
-              <span>패밀리 사이트</span><i aria-hidden />
-            </button>
-            <ul id="family-list" className="family_list" hidden={!open}>
-              {FAMILY_SITES.map(([n, d, h]) => (
-                <li key={n}><a href={h} target="_blank" rel="noopener"><b>{n}</b><span>{d}</span><em aria-hidden>↗</em></a></li>
-              ))}
-            </ul>
-          </div>
-          <ul className="policy">
-            {POLICIES.map(([l, h]) => (
-              <li key={h}><a href={SITE + h} target="_blank" rel="noopener">{l}</a></li>
-            ))}
-            <li><a href={SITE} target="_blank" rel="noopener">neptuslab.com</a></li>
-          </ul>
         </div>
       </div>
       <button className="to_top" onClick={() => scrollToTarget(0)} aria-label="맨 위로 이동">
