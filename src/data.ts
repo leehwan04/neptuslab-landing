@@ -148,49 +148,45 @@ export const TECH_LAYERS = [
     key: 'EDGE',
     title: '글로벌 엣지 네트워크',
     en: 'Global Edge Delivery',
-    points: ['Cloudflare 글로벌 엣지 위에서 홈페이지와 서비스 페이지를 배포·운영', '자체 네트워크가 아닌 검증된 엣지 인프라를 활용'],
-    status: '운영 중'
+    points: ['Cloudflare 글로벌 엣지 위에서 홈페이지와 서비스 페이지를 배포·운영', '자체 네트워크가 아닌 검증된 엣지 인프라를 활용']
   },
   {
     no: 2,
     key: 'IDENTITY',
     title: '통합 인증 및 보안',
     en: 'Unified Identity & Security',
-    points: ['NEPTUS Accounts: 공통 로그인과 서비스별 권한 분리', '최소 권한, 세션 보호, 안전한 보관과 복구 원칙'],
-    status: '개발·검증 중'
+    points: ['NEPTUS Accounts: 공통 로그인과 서비스별 권한 분리', '최소 권한, 세션 보호, 안전한 보관과 복구 원칙']
   },
   {
     no: 3,
     key: 'API',
     title: '서비스 간 API 연동',
     en: 'Inter-service Integration',
-    points: ['Accounts · Payments · NUVIO 간 인증과 청구 연동 설계', '등록기관 및 DNS 연동 검증'],
-    status: '설계·검증 중'
+    points: ['Accounts · Payments · NUVIO 간 인증과 청구 연동 설계', '등록기관 및 DNS 연동 검증']
   },
   {
     no: 4,
     key: 'CLOUD NATIVE',
     title: '클라우드 네이티브 아키텍처',
     en: 'Cloud-native Architecture',
-    points: ['서버리스·엣지 런타임 기반의 웹 서비스 운영', '신규 클라우드 상품 개발은 보류'],
-    status: '홈페이지 적용'
+    points: ['서버리스·엣지 런타임 기반의 웹 서비스 운영', '신규 클라우드 상품 개발은 보류']
   },
   {
     no: 5,
     key: 'AI',
     title: 'AI 기반 디지털 서비스',
     en: 'AI-assisted Digital Services',
-    points: ['서비스 개발과 운영 과정의 AI 활용 방안 검토', '출시된 AI 서비스는 아직 없습니다'],
-    status: '연구·검토 단계'
+    points: ['서비스 개발과 운영 과정의 AI 활용 방안 검토', '출시된 AI 서비스는 아직 없습니다']
   }
 ]
 
-export const ROADMAP = [
-  { period: '2026.12', title: '사업 집중', body: '남해 지역 수요 파악, 도메인·통합 인증 및 교육 서비스 우선 추진' },
-  { period: '2027 Q1', title: '지역 협력', body: '남해 학교·기업·소상공인 요구사항 검토 및 디지털 솔루션 제안' },
-  { period: '2027 Q2', title: '서비스 검증', body: '도메인 등록·관리 및 SSO 검증, 학교 승인 시 교육 파일럿' },
-  { period: '2027 Q3', title: '개선', body: '지역 이용자 피드백과 교육 활동 평가' },
-  { period: '2027 Q4', title: '성과 검토', body: '서비스 운영 성과 및 차년도 사업 방향 검토' }
+// 성장 로드맵(홈 #roadmap): 출범 → 서비스 확장 → 지역 교육 협력 → 더 넓은 디지털 기반.
+// 문구는 사이트의 2027년 사업 방향·실행 로드맵(/updates#roadmap)과 비전 문구만 사용합니다. 수치·협력사·확정 일정은 표기하지 않습니다.
+export const ROADMAP_GROWTH = [
+  { period: '2026.12', title: '넵터스랩 출범', body: '남해 지역 수요 파악, 도메인·통합 인증 및 교육 서비스 우선 추진' },
+  { period: '2027 상반기', title: '서비스 확장', body: '도메인 등록·관리(NUVIO)와 통합 인증(NEPTUS Accounts) SSO 검증' },
+  { period: '2027 하반기', title: '지역 교육 협력', body: '학교 승인 시 남해 교육 파일럿, 지역 이용자 피드백과 교육 활동 평가' },
+  { period: 'NEXT', title: '더 넓은 디지털 기반', body: '개인과 소규모 조직이 아이디어를 디지털 서비스로 구현할 수 있도록 기반을 넓혀 갑니다.' }
 ]
 
 export const NEWS = [
@@ -225,7 +221,7 @@ export const FAMILY_SITES: [string, string, string][] = [
   ['NUVIO', '도메인·DNS', 'https://nuvio.kr'],
   ['NEPTUS Accounts', '통합 계정', 'https://accounts.neptuslab.com'],
   ['NEPTUS Payments', '결제 관리', 'https://payments.neptuslab.com'],
-  ['LIVNORI', '라이브 스트리밍 · 준비 중', 'https://www.neptuslab.com/services'],
+  ['LIVNORI', '라이브 스트리밍', 'https://www.neptuslab.com/services'],
   ['프로젝트 남정산', '교육', 'https://www.neptuslab.com/education']
 ]
 
@@ -235,6 +231,14 @@ export const FOOTER_LINKS = [
   { title: '자료', items: [['포트폴리오', '/portfolio'], ['브랜드 가이드', '/company/brand'], ['지속가능성', '/sustainability']] },
   { title: '지원', items: [['협력 및 문의', '/contact'], ['제작 견적 요청', '/contact?inquiry=website_quote#overview'], ['제휴 및 협력', '/contact/partnership']] }
 ] as const
+
+// 사업자 정보 (사업자등록증 기준 공개 항목)
+export const BUSINESS_INFO: [string, string][] = [
+  ['상호', '넵터스랩 (NEPTUS LAB)'],
+  ['대표', '이지환'],
+  ['사업자등록번호', '132-30-02113'],
+  ['주소', '경상남도 남해군 남해읍 화전로78번가길 25-10, 창생센터 2호']
+]
 
 export const POLICIES = [
   ['개인정보 처리방침', '/privacy-policies/website-privacy'],

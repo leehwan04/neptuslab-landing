@@ -89,7 +89,7 @@ export default function Technology() {
   const head = (
     <div className="stack_head title_box">
       <h2 id="tech-title" className="section_title">넵터스랩의 서비스는 다섯 개의 기술 계층 위에서 만들어집니다.</h2>
-      <p className="desc">각 계층의 현재 상태를 그대로 표기합니다. 준비 중인 기술은 구현 완료로 소개하지 않습니다.</p>
+      <p className="desc">각 계층이 맡는 역할과 적용 원칙을 소개합니다.</p>
     </div>
   )
 
@@ -137,7 +137,7 @@ export default function Technology() {
               <ul ref={callouts} className="stack_callouts" aria-hidden={!final}>
                 {[...TECH_LAYERS].reverse().map((l, i) => (
                   <li key={l.key} data-i={l.no - 1} className={i % 2 ? 'right' : 'left'} style={{ '--i': i, '--y': `${16 + i * 17}%` } as React.CSSProperties}>
-                    <span className="stack_label">{l.no} · {l.key}<em>{l.status}</em></span>
+                    <span className="stack_label">{l.no} · {l.key}</span>
                   </li>
                 ))}
               </ul>
@@ -152,7 +152,6 @@ export default function Technology() {
                   <ul className="detail_list">
                     {layer.points.map((p) => <li key={p}>{p}</li>)}
                   </ul>
-                  <span className="stack_status">현재 상태 · {layer.status}</span>
                 </dd>
               </dl>
             </div>
@@ -249,7 +248,6 @@ function StackSwiper() {
               <ul className="detail_list">
                 {l.points.map((p) => <li key={p}>{p}</li>)}
               </ul>
-              <span className="stack_status">현재 상태 · {l.status}</span>
             </div>
           </li>
         ))}

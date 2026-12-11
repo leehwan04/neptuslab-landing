@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { FAMILY_SITES, POLICIES, SITE } from '../data'
+import { BUSINESS_INFO, FAMILY_SITES, POLICIES, SITE } from '../data'
 import { gsap, ScrollTrigger, staticMode, scrollToTarget } from '../lib/motion'
 
 export default function Footer() {
@@ -74,6 +74,11 @@ export default function Footer() {
             </div>
             <img className="footer_ko" src="/brand/neptus-lab-ko_horizontal_white.svg" alt="넵터스랩" loading="lazy" />
           </div>
+          <address className="biz_info" aria-label="사업자 정보">
+            {BUSINESS_INFO.map(([k, v]) => (
+              <span key={k}><b>{k}</b> {v}</span>
+            ))}
+          </address>
           <div className="footer_menu">
             <div className="footer_service">
               <span className="corp">© NEPTUS LAB. All rights reserved.</span>
