@@ -25,7 +25,7 @@ export const VISION_CARDS = [
     label: '미션',
     title: '기술 활용과 서비스 개발에 필요한 기반을 제공합니다.',
     body: '도메인과 인프라를 준비하는 과정의 복잡함을 줄이고, 교육 현장에서는 아이디어가 실제 구현으로 이어지도록 지원합니다.',
-    image: '/visual/page-company.webp',
+    image: '/visual/v-mission.webp',
     href: `${SITE}/company/vision`
   },
   {
@@ -33,7 +33,7 @@ export const VISION_CARDS = [
     label: '비전',
     title: '아이디어가 운영 가능한 디지털 서비스가 되도록.',
     body: '사업 규모보다 이용자가 자신의 목적을 달성했는지, 운영 가능한 결과를 만들었는지를 판단 기준으로 삼습니다.',
-    image: '/visual/namhae-office-desktop.webp',
+    image: '/visual/v-vision.webp',
     href: `${SITE}/company/vision`
   }
 ]
@@ -43,19 +43,19 @@ export const VALUES = [
     label: '명확한 정보',
     title: '준비 중인 서비스는 현재 상태를 그대로 알립니다.',
     body: '검증과 공급 조건이 확정된 범위에서만 제공 내용을 공개합니다.',
-    image: '/visual/detail-infrastructure.webp'
+    image: '/visual/val-info.webp'
   },
   {
     label: '실제 문제 해결',
     title: '홈페이지 제작부터 도메인 관리까지, 필요한 기반을 만듭니다.',
     body: '남해 지역 기업과 소상공인을 위한 홈페이지 제작·유지보수와 맞춤형 웹 솔루션을 추진합니다.',
-    image: '/visual/home-services.webp'
+    image: '/visual/val-local.webp'
   },
   {
     label: '검증 가능한 기술',
     title: '계정과 서비스를 안전하게 연결합니다.',
     body: '공통 로그인과 서비스별 접근 권한, 배포 전 오류 및 서비스 연동 검증을 원칙으로 합니다.',
-    image: '/visual/detail-identity.webp',
+    image: '/visual/val-secure.webp',
     tabs: [
       { t: '통합 인증', b: '계정·서비스 인증과 권한 분리' },
       { t: '접근 제어', b: '최소 권한과 세션 보호, 안전한 보관과 복구' },
@@ -66,7 +66,7 @@ export const VALUES = [
     label: '책임 있는 운영',
     title: '배움과 학교생활에 기술을 더합니다.',
     body: '학교 협의와 승인을 전제로, 학생이 문제를 발견하고 해결하는 교육 활동을 준비합니다.',
-    image: '/visual/page-education.webp'
+    image: '/visual/val-edu.webp'
   }
 ]
 
@@ -207,7 +207,7 @@ export const NEWS = [
     date: '2026.11.26',
     type: '사업 소식',
     tags: ['넵터스랩'],
-    image: '/visual/page-company.webp',
+    image: '/visual/news-launch.webp',
     href: `${SITE}/updates/news/news-20261126-2a6c549e21b3492a98395eab25d39c29`
   },
   {
@@ -215,7 +215,7 @@ export const NEWS = [
     date: '2026.11.26',
     type: '사업 소식',
     tags: ['누비오', '도메인'],
-    image: '/visual/detail-infrastructure.webp',
+    image: '/visual/news-domain.webp',
     href: `${SITE}/updates/news/neptus-cloud-development-direction`
   }
 ]
