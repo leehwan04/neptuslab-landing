@@ -92,23 +92,24 @@ export default function Technology() {
               <ul ref={callouts} className="stack_callouts" aria-hidden={!final}>
                 {[...TECH_LAYERS].reverse().map((l, i) => (
                   <li key={l.key} data-i={l.no - 1} className={i % 2 ? 'right' : 'left'} style={{ '--i': i, '--y': `${16 + i * 17}%` } as React.CSSProperties}>
-                    <b>L{l.no}</b> {l.title}
-                    <em>{l.status}</em>
+                    <span className="stack_label">{l.no} · {l.key}<em>{l.status}</em></span>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div className="stack_info" aria-live="polite">
-              <div className="stack_info_in" key={layer.key}>
-                <span className="stack_no">L {layer.no} <b>{layer.key}</b></span>
-                <strong className="stack_title">{layer.title}</strong>
-                <span className="stack_en">{layer.en}</span>
-                <ul>
-                  {layer.points.map((p) => <li key={p}>{p}</li>)}
-                </ul>
-                <span className="eco_status"><i />{layer.status}</span>
-              </div>
+              <dl className="detail_box" key={layer.key}>
+                <dt>{layer.key}</dt>
+                <dd>
+                  <strong className="detail_title">{layer.en}</strong>
+                  <p className="info_text">{layer.title}</p>
+                  <ul className="detail_list">
+                    {layer.points.map((p) => <li key={p}>{p}</li>)}
+                  </ul>
+                  <span className="stack_status">현재 상태 · {layer.status}</span>
+                </dd>
+              </dl>
             </div>
           </div>
         </div>

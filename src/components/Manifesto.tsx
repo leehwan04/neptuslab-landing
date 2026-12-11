@@ -2,38 +2,36 @@ import { useLayoutEffect, useRef } from 'react'
 import { MANIFESTO } from '../data'
 import { gsap, staticMode } from '../lib/motion'
 
+// 레퍼런스 section_intro: 4개 문단, 첫 줄은 밝게 고정하고 나머지 줄이 스크롤에 따라 한 줄씩 드러납니다.
 export default function Manifesto() {
   const root = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
     if (staticMode()) return
     const ctx = gsap.context(() => {
-      // 각 줄이 왼쪽에서 오른쪽으로 마스킹되며 채워지는 스크럽 Reveal
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: root.current, start: 'top 72%', end: 'bottom 55%', scrub: 0.6 }
+      const lines = gsap.utils.toArray<HTMLElement>('.intro_text p')
+      gsap.from(lines[0], {
+        yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out',
+        scrollTrigger: { trigger: root.current, start: 'top 75%', toggleActions: 'play none none reverse' }
       })
-      gsap.utils.toArray<HTMLElement>('.manifesto_line').forEach((line, i) => {
-        tl.fromTo(line.querySelector('.fill'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', duration: 1 }, i * 0.7)
-          .fromTo(line, { yPercent: 40 }, { yPercent: 0, ease: 'power2.out', duration: 1 }, i * 0.7)
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: '.intro_text', start: 'top 70%', end: 'bottom 45%', scrub: 0.6 }
+      })
+      lines.slice(1).forEach((line, i) => {
+        tl.fromTo(line, { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, ease: 'power2.out', duration: 1 }, i * 0.8)
       })
     }, root)
     return () => ctx.revert()
   }, [])
 
   return (
-    <section ref={root} id="manifesto" className="manifesto" aria-label="넵터스랩 소개">
+    <section ref={root} id="manifesto" className="section_intro" aria-label="넵터스랩 소개">
       <div className="inner">
-        <p className="manifesto_text">
-          {MANIFESTO.map((l) => (
-            <span className="manifesto_line" key={l}>
-              <span className="base" aria-hidden>{l}</span>
-              <span className="fill">{l}</span>
-            </span>
+        <div className="intro_text">
+          {MANIFESTO.map((l, i) => (
+            <p key={l} className={i === 0 ? 'lead' : undefined}>{l}</p>
           ))}
-        </p>
-        <p className="manifesto_sub">
-          디지털 인프라와 교육 기술은 서로 다른 영역이지만, 기술을 실제로 활용할 수 있는 기반을 만든다는 공통된 방향을 갖습니다.
-        </p>
+        </div>
       </div>
     </section>
   )

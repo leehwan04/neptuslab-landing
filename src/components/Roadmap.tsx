@@ -1,113 +1,109 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { ROADMAP } from '../data'
-import { gsap, staticMode } from '../lib/motion'
+import { gsap, ScrollTrigger, staticMode } from '../lib/motion'
 
-const W = 1728
-const H = 500
-const bars = ROADMAP.map((_, i) => ({ w: W * (0.24 + 0.19 * i), h: H * (0.26 + 0.155 * i) }))
-
-function barPath(w: number, h: number, r = 22) {
-  // 상단·우측만 그리는 계단형 막대 (좌하단 원점)
-  return `M0,${H - h} H${w - r} Q${w},${H - h} ${w},${H - h + r} V${H}`
-}
+// 레퍼런스 section_expansion 구조: PHASE 1의 계단형 막대 + PHASE 2의 대형 라벨, 컨테이너 아래 연도 축.
+// 내용은 data.ts의 로드맵(추진 계획)만 사용합니다. 수치(규모·매출 등)는 표기하지 않습니다.
+const PHASE1 = ROADMAP.slice(0, 3) // 2026.12 사업 집중 · 2027 Q1 지역 협력 · 2027 Q2 서비스 검증
+const PHASE2 = ROADMAP.slice(3) // 2027 Q3 개선 · 2027 Q4 성과 검토
+const BARS = [
+  { w: 22, h: 20 },
+  { w: 38, h: 36 },
+  { w: 53, h: 52 }
+]
+const SPLIT = 67.16
+const YEARS = [...BARS.map((b) => b.w), SPLIT, 85.3]
 
 export default function Roadmap() {
   const root = useRef<HTMLElement>(null)
-  const [cur, setCur] = useState(-1)
 
   useLayoutEffect(() => {
-    if (staticMode()) {
-      setCur(ROADMAP.length - 1)
-      return
-    }
+    if (staticMode()) return
     const ctx = gsap.context(() => {
+      // 핀 없이, 그래프가 화면에 들어오는 동안 스크롤에 맞춰 순서대로 그려집니다.
+      // 글로우는 SVG 변환 대신 CSS 변수(--g)로 스케일·투명도를 제어합니다 (transform-box: view-box).
+      // (기본 CSS 상태가 완성 상태이므로 트리거 밖에서도 빈 그래프가 되지 않습니다)
       const tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: root.current,
-          pin: '.roadmap_pin',
-          start: 'top top',
-          end: '+=220%',
-          scrub: 0.6,
-          anticipatePin: 1,
-          onUpdate: (s) => setCur(Math.min(ROADMAP.length - 1, Math.floor(s.progress * 1.12 * ROADMAP.length) - 1))
-        }
+        defaults: { ease: 'power2.out' },
+        scrollTrigger: { trigger: '.graph_visual', start: 'top 92%', end: 'bottom 55%', scrub: 0.6 }
       })
-      tl.fromTo('.graph_frame', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8 }, 0)
-      ROADMAP.forEach((_, i) => {
-        const at = 0.5 + i * 0.9
-        tl.fromTo(`.bar_${i} .bar_line`, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8 }, at)
-          .fromTo(`.bar_${i} .bar_fill`, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.8, transformOrigin: '0% 100%' }, at)
-          .fromTo(`.graph_label_${i}`, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.4 }, at + 0.35)
+      tl.fromTo('.graph_frame', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0)
+        .fromTo('.glow_1', { '--g': 0 }, { '--g': 1, duration: 1.6 }, 0.1)
+        .fromTo('.step_01 .phase', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 0.1)
+      BARS.forEach((_, i) => {
+        const at = 0.25 + i * 0.45
+        tl.fromTo(`.capacity_${i} .shape`, { scale: 0 }, { scale: 1, duration: 0.8, transformOrigin: '0% 100%' }, at)
+          .fromTo(`.capacity_${i} .label`, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, at + 0.5)
+          .fromTo(`.year_label_${i}`, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, at + 0.4)
       })
-      tl.fromTo('.graph_glow', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.6, transformOrigin: '50% 100%' }, 3.2)
+      tl.fromTo('.step_02 .split', { scaleY: 0 }, { scaleY: 1, duration: 0.6, transformOrigin: '50% 100%' }, 1.3)
+        .fromTo('.step_02 .phase', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 1.5)
+        .fromTo('.glow_2', { '--g': 0 }, { '--g': 1, duration: 1.6 }, 1.4)
+        .fromTo('.step_02 .label', { opacity: 0, y: 12, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, transformOrigin: '0% 100%' }, 1.8)
+        .fromTo('.year_label_3', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, 1.6)
+        .fromTo('.year_label_4', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, 2.1)
+      // 완성 후 PHASE 2 글로우의 느린 호흡(무한 루프 → Reduced Motion에서는 CSS로 정지)
+      ScrollTrigger.create({ trigger: '.graph_visual', start: 'bottom 60%', end: 'bottom top', toggleClass: { targets: root.current, className: 'is_live' } })
       gsap.from('.title_box > *', {
         yPercent: 50, opacity: 0, stagger: 0.1, duration: 1, ease: 'expo.out',
-        scrollTrigger: { trigger: root.current, start: 'top 75%', toggleActions: 'play none none reverse' }
+        scrollTrigger: { trigger: root.current, start: 'top 80%', toggleActions: 'play none none reverse' }
       })
     }, root)
     return () => ctx.revert()
   }, [])
 
   return (
-    <section ref={root} id="roadmap" className="roadmap" aria-labelledby="roadmap-title">
-      <div className="roadmap_pin">
-        <div className="inner">
-          <div className="title_box">
-            <h2 id="roadmap-title" className="section_title">작은 단위로 검증하며 단계적으로 성장합니다.</h2>
-            <p className="desc">디지털 솔루션, 도메인, 통합 인증, 교육 서비스에 집중합니다.<br />추진 계획이며 출시 일정과 협력 관계는 확정되지 않았습니다.</p>
-          </div>
+    <section ref={root} id="roadmap" className="roadmap section_expansion section" aria-labelledby="roadmap-title">
+      <div className="inner">
+        <div className="title_box">
+          <h2 id="roadmap-title" className="section_title">작은 단위로 검증하며 단계적으로 성장합니다.</h2>
+          <p className="desc">디지털 솔루션, 도메인, 통합 인증, 교육 서비스에 집중합니다.<br />추진 계획이며 출시 일정과 협력 관계는 확정되지 않았습니다.</p>
+        </div>
 
-          <div className="expansion_graph">
-            <div className="graph_visual">
-              <svg className="graph_art" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
-                <defs>
-                  <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#83D5CF" stopOpacity=".9" />
-                    <stop offset="45%" stopColor="#087F83" stopOpacity=".55" />
-                    <stop offset="100%" stopColor="#14182B" stopOpacity="0" />
-                  </radialGradient>
-                  <linearGradient id="fillA" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#087F83" stopOpacity="0" />
-                    <stop offset="100%" stopColor="#087F83" stopOpacity=".22" />
-                  </linearGradient>
-                </defs>
-                <ellipse className="graph_glow" cx={W * 0.88} cy={H} rx={W * 0.5} ry={H * 1.05} fill="url(#glowA)" />
-                {bars.map((b, i) => (
-                  <g key={i} className={`bar bar_${i}${i <= cur ? ' is_on' : ''}`}>
-                    <rect className="bar_fill" x="0" y={H - b.h} width={b.w} height={b.h} fill="url(#fillA)" />
-                    <path className="bar_line" d={barPath(b.w, b.h)} pathLength={1} vectorEffect="non-scaling-stroke" />
-                  </g>
-                ))}
-                <rect className="graph_frame" x="1" y="1" width={W - 2} height={H - 2} rx="20" pathLength={1} vectorEffect="non-scaling-stroke" />
-              </svg>
-              {ROADMAP.map((r, i) => {
-                const left = i === 0 ? 1.6 : (bars[i - 1].w / W) * 100 + 1.2
-                const top = ((H - bars[i].h) / H) * 100 + 4.5
-                return (
-                  <div key={r.period} className={`graph_label graph_label_${i}${i === cur ? ' on' : ''}`} style={{ left: `${left}%`, top: `${top}%` }}>
-                    <span className="phase">{r.period}</span>
-                    <strong>{r.title}</strong>
-                  </div>
-                )
-              })}
+        <div className="expansion_graph">
+          <div className="graph_visual">
+            <svg className="graph_art" viewBox="0 0 1728 500" preserveAspectRatio="none" aria-hidden focusable="false">
+              <defs>
+                <radialGradient id="rm_glow_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(483.8 500) scale(950.4 500)">
+                  <stop stopColor="#1f2c4f" stopOpacity=".8" />
+                  <stop offset=".52" stopColor="#14182b" stopOpacity=".65" />
+                  <stop offset=".9" stopColor="#14182b" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="rm_glow_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1520.6 500) scale(777.6 550)">
+                  <stop stopColor="#e6fbf9" />
+                  <stop offset=".16" stopColor="#83d5cf" />
+                  <stop offset=".46" stopColor="#087f83" stopOpacity=".7" />
+                  <stop offset=".8" stopColor="#087f83" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+              <rect className="graph_glow glow_1" x="-3096" y="-1762" width="7000" height="2262" fill="url(#rm_glow_1)" />
+              <g className="glow_pulse">
+                <rect className="graph_glow glow_2" x="-2096" y="-1762" width="6000" height="2262" fill="url(#rm_glow_2)" />
+              </g>
+            </svg>
+            <div className="graph_step step_01">
+              <div className="phase">PHASE 1<span className="phase_sub"> · 집중과 검증</span></div>
+              {PHASE1.map((r, i) => (
+                <div key={r.period} className={`capacity capacity_${i}`} style={{ width: `${BARS[i].w}%`, height: `${BARS[i].h}%`, zIndex: BARS.length - i } as React.CSSProperties}>
+                  <i className="shape" />
+                  <span className="label">{r.title}</span>
+                </div>
+              ))}
             </div>
-            <ol className="graph_years">
-              {ROADMAP.map((r, i) => {
-                const x0 = i === 0 ? 0 : bars[i - 1].w
-                const center = ((x0 + bars[i].w) / 2 / W) * 100
-                return (
-                  <li key={r.period} className={i === cur ? 'on' : ''} style={{ left: `${center}%` }}>{r.period}</li>
-                )
-              })}
-            </ol>
+            <div className="graph_step step_02" style={{ left: `${SPLIT}%` }}>
+              <i className="split" />
+              <div className="phase">PHASE 2<span className="phase_sub"> · {PHASE2.map((r) => r.title).join(' → ')}</span></div>
+              <span className="label">{PHASE2[PHASE2.length - 1].title}</span>
+            </div>
+            <i className="graph_frame" />
           </div>
-
-          <div className="roadmap_detail" aria-live="polite">
-            {cur >= 0 && (
-              <p key={cur}><b>{ROADMAP[cur].period} · {ROADMAP[cur].title}</b>{ROADMAP[cur].body}</p>
-            )}
-          </div>
+          <ul className="graph_years">
+            {ROADMAP.map((r, i) => (
+              <li key={r.period} className={`year_label year_label_${i}${i === ROADMAP.length - 1 ? ' highlight' : ''}`} style={{ left: `${YEARS[i]}%` }}>
+                {r.period}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

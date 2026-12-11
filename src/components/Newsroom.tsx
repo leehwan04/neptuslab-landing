@@ -38,9 +38,9 @@ export default function Newsroom() {
         scrollTrigger: { trigger: '.news_list', start: 'top 85%', end: 'top 35%', scrub: 0.6 }
       })
       gsap.utils.toArray<HTMLElement>('.news_item').forEach((item, i) => {
-        tl.fromTo(item.querySelector('.thumb'), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', duration: 1 }, i * 0.18)
-          .fromTo(item.querySelector('.thumb img'), { scale: 1.3 }, { scale: 1, ease: 'power2.out', duration: 1.2 }, i * 0.18)
-          .fromTo(item.querySelectorAll('.text > *'), { yPercent: 80, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.05, duration: 0.7 }, i * 0.18 + 0.4)
+        tl.fromTo(item.querySelector('.card_img_box'), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', duration: 1 }, i * 0.18)
+          .fromTo(item.querySelector('.card_img_box img'), { scale: 1.3 }, { scale: 1, ease: 'power2.out', duration: 1.2 }, i * 0.18)
+          .fromTo(item.querySelectorAll('.card_info > *'), { yPercent: 80, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.05, duration: 0.7 }, i * 0.18 + 0.4)
       })
     }, root)
     return () => ctx.revert()
@@ -53,22 +53,25 @@ export default function Newsroom() {
           <h2 id="news-title" className="section_title">넵터스랩의 최신 소식을 전합니다.</h2>
           <a className="link_more" href={`${SITE}/updates`} target="_blank" rel="noopener">더 보기</a>
         </div>
-        <ul className="news_list">
+        <ul className="news_list content_list">
           {items.map((n, i) => (
-            <li className="news_item" key={i}>
-              <a href={n.href} target="_blank" rel="noopener">
-                <div className="thumb">
-                  <img src={n.image} alt="" loading="lazy" decoding="async" />
+            <li className="news_item item" key={i}>
+              <a className="card_info_box" href={n.href} target="_blank" rel="noopener">
+                <div className="card_img_box">
+                  <img className="card_poster" src={n.image} alt="" loading="lazy" decoding="async" />
                 </div>
-                <div className="text">
+                <div className="card_info">
                   <span className="date">{n.date} · {n.type}</span>
-                  <strong className="headline">{n.title}</strong>
-                  <span className="tags">{n.tags.map((t) => <em key={t}>{t}</em>)}</span>
+                  <strong className="card_title">{n.title}</strong>
+                  <span className="label_list">{n.tags.map((t) => <em className="label_item" key={t}>{t}</em>)}</span>
                 </div>
               </a>
             </li>
           ))}
         </ul>
+        <div className="btn_box">
+          <a className="link_more" href={`${SITE}/updates`} target="_blank" rel="noopener">더 보기</a>
+        </div>
       </div>
     </section>
   )

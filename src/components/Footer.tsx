@@ -19,14 +19,13 @@ export default function Footer() {
   useLayoutEffect(() => {
     if (staticMode()) return
     const ctx = gsap.context(() => {
-      // 배경이 블랙 → 파운데이션 네이비로 부드럽게 전환
-      gsap.fromTo('.cta', { '--cta-mix': 0 }, {
-        '--cta-mix': 1, ease: 'none',
-        scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'top 30%', scrub: true }
-      })
       gsap.from('.cta .mask > span', {
         yPercent: 110, duration: 1.2, stagger: 0.08, ease: 'expo.out',
-        scrollTrigger: { trigger: '.cta', start: 'top 70%', toggleActions: 'play none none reverse' }
+        scrollTrigger: { trigger: '.cta', start: 'top 80%', toggleActions: 'play none none reverse' }
+      })
+      gsap.from('.cta .btn_link', {
+        y: 20, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.2,
+        scrollTrigger: { trigger: '.cta', start: 'top 80%', toggleActions: 'play none none reverse' }
       })
       gsap.fromTo('.footer_wordmark img', { yPercent: 40, clipPath: 'inset(0 0 100% 0)' }, {
         yPercent: 0, clipPath: 'inset(0 0 0% 0)', ease: 'none',
@@ -42,10 +41,9 @@ export default function Footer() {
         <div className="inner">
           <h2 id="cta-title" className="footer_title">
             <span className="mask"><span>Ready when you are.</span></span>
-            <span className="mask"><span>디지털 서비스의 시작을</span></span>
-            <span className="mask"><span>넵터스랩과 함께 준비하세요.</span></span>
+            <span className="mask"><span>디지털 서비스의 시작을 <br className="mo_br" />넵터스랩과 함께 준비하세요.</span></span>
           </h2>
-          <a className="pill pill_solid pill_lg" href={`${SITE}/contact`} target="_blank" rel="noopener">CONTACT</a>
+          <a className="btn_link" href={`${SITE}/contact`} target="_blank" rel="noopener">CONTACT</a>
         </div>
       </section>
       <div className="footer_main inner">
@@ -76,11 +74,11 @@ export default function Footer() {
               </ul>
             </div>
           </div>
+          <button className="btn_top" onClick={() => scrollToTarget(0)} aria-label="맨 위로 이동">
+            <span aria-hidden>↑</span>
+          </button>
         </div>
       </div>
-      <button className="to_top" onClick={() => scrollToTarget(0)} aria-label="맨 위로 이동">
-        <span aria-hidden>↑</span>
-      </button>
     </footer>
   )
 }

@@ -10,12 +10,12 @@ export const NAV = [
   { id: 'newsroom', label: '뉴스룸' }
 ] as const
 
+// 레퍼런스 인트로와 같은 4줄 구성 (첫 줄 강조)
 export const MANIFESTO = [
-  '기술을 사용하려는 개인과 조직이',
-  '복잡한 준비 과정에 얽매이지 않고',
-  '자신의 문제에 집중할 수 있도록.',
-  '넵터스랩은 디지털 서비스의 시작부터 운영까지,',
-  '그 기반을 만듭니다.'
+  '디지털 서비스의 시작부터 운영까지, NEPTUS LAB.',
+  '기술을 사용하려는 개인과 조직이 복잡한 준비 과정에 얽매이지 않고',
+  '자신의 문제에 집중할 수 있도록,',
+  '넵터스랩은 그 기반을 만듭니다.'
 ]
 
 export const VISION_CARDS = [
@@ -37,35 +37,36 @@ export const VISION_CARDS = [
   }
 ]
 
+// 가로 패널 3장 (레퍼런스 CAPACITY / OPERATION / INDUSTRY 구성에 대응)
+// '명확한 정보' 원칙은 섹션 제목에 통합했습니다.
+export const VALUES_TITLE = ['실제 문제 해결, 책임 있는 운영, 검증 가능한 기술.', '준비 중인 서비스는 현재 상태를 그대로 알립니다.']
+
 export const VALUES = [
   {
-    label: '명확한 정보',
-    title: '준비 중인 서비스는 현재 상태를 그대로 알립니다.',
-    body: '검증과 공급 조건이 확정된 범위에서만 제공 내용을 공개합니다.',
-    image: '/visual/detail-infrastructure.webp'
-  },
-  {
+    en: 'PRACTICE',
     label: '실제 문제 해결',
     title: '홈페이지 제작부터 도메인 관리까지, 필요한 기반을 만듭니다.',
     body: '남해 지역 기업과 소상공인을 위한 홈페이지 제작·유지보수와 맞춤형 웹 솔루션을 추진합니다.',
     image: '/visual/home-services.webp'
   },
   {
+    en: 'RESPONSIBILITY',
+    label: '책임 있는 운영',
+    title: '배움과 학교생활에 기술을 더합니다.',
+    body: '학교 협의와 승인을 전제로, 학생이 문제를 발견하고 해결하는 교육 활동을 준비합니다.',
+    image: '/visual/page-education.webp'
+  },
+  {
+    en: 'VERIFICATION',
     label: '검증 가능한 기술',
     title: '계정과 서비스를 안전하게 연결합니다.',
     body: '공통 로그인과 서비스별 접근 권한, 배포 전 오류 및 서비스 연동 검증을 원칙으로 합니다.',
     image: '/visual/detail-identity.webp',
     tabs: [
-      { t: '통합 인증', b: '계정·서비스 인증과 권한 분리' },
-      { t: '접근 제어', b: '최소 권한과 세션 보호, 안전한 보관과 복구' },
-      { t: '배포 전 검증', b: '배포 전 오류 및 서비스 연동 검증' }
+      { t: '통합 인증', b: '계정·서비스 인증과 권한 분리', image: '/visual/detail-identity.webp' },
+      { t: '접근 제어', b: '최소 권한과 세션 보호, 안전한 보관과 복구', image: '/visual/accounts-screen.webp' },
+      { t: '배포 전 검증', b: '배포 전 오류 및 서비스 연동 검증', image: '/visual/detail-infrastructure.webp' }
     ]
-  },
-  {
-    label: '책임 있는 운영',
-    title: '배움과 학교생활에 기술을 더합니다.',
-    body: '학교 협의와 승인을 전제로, 학생이 문제를 발견하고 해결하는 교육 활동을 준비합니다.',
-    image: '/visual/page-education.webp'
   }
 ]
 

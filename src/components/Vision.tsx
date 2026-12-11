@@ -23,9 +23,9 @@ export default function Vision() {
           { clipPath: 'inset(0% 0% 0% 0%)', y: 0, ease: 'none', scrollTrigger: { trigger: card, start: `top ${100 - i * 4}%`, end: 'top 45%', scrub: 0.5 } }
         )
         gsap.fromTo(
-          card.querySelector('.bg'),
-          { yPercent: -10, scale: 1.18 },
-          { yPercent: 10, scale: 1.05, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } }
+          card.querySelector('.img_box img'),
+          { yPercent: -6 },
+          { yPercent: 6, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } }
         )
       })
     }, root)
@@ -42,17 +42,17 @@ export default function Vision() {
           </h2>
         </div>
         <ul className="vision_list">
-          {VISION_CARDS.map((c) => (
+          {VISION_CARDS.map((c, i) => (
             <li className="vision_item" key={c.key}>
-              <img className="bg" src={c.image} alt="" loading="lazy" decoding="async" width="1280" height="800" />
-              <div className="shade" />
-              <a href={c.href} target="_blank" rel="noopener" aria-label={`${c.label}: ${c.title}`} />
-              <div className="info_box">
-                <span className="info_label">{c.label}</span>
-                <strong className="info_title">{c.title}</strong>
-                <p className="info_content">{c.body}</p>
-                <span className="arrow_link">자세히 보기</span>
+              <div className="img_box">
+                <img src={c.image} alt="" loading="lazy" decoding="async" width="1280" height="800" />
               </div>
+              <dl className="info_box">
+                <dt className="info_title"><span className="info_label">{c.label}</span>{c.title}</dt>
+                <dd className="info_content">{c.body}</dd>
+              </dl>
+              {i === 0 && <span className="arrow_link">자세히 보기</span>}
+              <a href={c.href} target="_blank" rel="noopener" aria-label={`${c.label}: ${c.title}`} />
             </li>
           ))}
         </ul>

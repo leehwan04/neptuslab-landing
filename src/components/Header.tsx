@@ -52,8 +52,8 @@ export default function Header() {
           </ul>
         </nav>
         <div className="header_btns">
-          <a className="pill pill_line" href={SITE} target="_blank" rel="noopener">공식 홈페이지</a>
-          <a className="pill pill_solid" href={`${SITE}/contact`} target="_blank" rel="noopener">CONTACT</a>
+          <a className="dropdown_btn" href={SITE} target="_blank" rel="noopener">공식 홈페이지</a>
+          <a className="btn_link" href={`${SITE}/contact`} target="_blank" rel="noopener">CONTACT</a>
           <button
             className="menu_btn"
             aria-expanded={open}
@@ -71,7 +71,7 @@ export default function Header() {
             <li key={n.id}><a href={`#${n.id}`} onClick={go(n.id)}>{n.label}</a></li>
           ))}
         </ul>
-        <a className="pill pill_solid" href={`${SITE}/contact`} target="_blank" rel="noopener">CONTACT</a>
+        <a className="btn_link" href={`${SITE}/contact`} target="_blank" rel="noopener">CONTACT</a>
       </div>
     </header>
   )

@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { gsap, staticMode, scrollToTarget } from '../lib/motion'
+import { gsap, staticMode } from '../lib/motion'
 import { hasWebGL, SceneBoundary } from '../lib/webgl'
 
 const HeroScene = lazy(() => import('./HeroScene'))
 
-const DESC = ['디지털 서비스의', '시작부터 운영까지,', '기술의 기반을 만듭니다.']
+// 레퍼런스 desc_item/desc_word 구조: 단어 단위로 분리해 순차 노출
+const DESC = '디지털 서비스의 시작부터 운영까지, 기술의 기반을 만듭니다.'.split(' ')
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
@@ -26,9 +27,7 @@ export default function Hero() {
       if (reduced) return
       const intro = gsap.timeline({ defaults: { ease: 'expo.out' } })
       intro.from('.spot_title .mask > span', { yPercent: 112, duration: 1.6, stagger: 0.12 }, 0.15)
-        .from('.spot_desc .word > span', { yPercent: 110, duration: 1.2, stagger: 0.06 }, 0.55)
-        .fromTo(root.current, { '--shine': -40 }, { '--shine': 140, duration: 2.4, ease: 'power2.inOut' }, 0.6)
-        .from('.spot_meta > *', { autoAlpha: 0, y: 12, duration: 1, stagger: 0.08 }, 1)
+        .from('.spot_desc .desc_word', { yPercent: 100, opacity: 0, filter: 'blur(6px)', duration: 1.1, stagger: 0.09 }, 0.7)
 
       // 스크롤 연동: 대형 타이틀 축소·이동, 카메라 이동, 오버레이 암전
       gsap.timeline({
@@ -64,23 +63,16 @@ export default function Hero() {
       </div>
       <div className="spot_inner">
         <div className="spot_box">
-          <p className="spot_kicker">NEPTUS LAB · 넵터스랩</p>
           <h1 id="spot-title" className="spot_title" aria-label="NEPTUS LAB">
-            <span className="mask l1" data-text="NEPTUS"><span>NEPTUS</span></span>
-            <span className="mask l2" data-text="LAB"><span>LAB</span></span>
+            <span className="mask l1"><span>NEPTUS</span></span>
+            <span className="mask l2"><span>LAB</span></span>
           </h1>
           <p className="spot_desc">
-            {DESC.map((w) => (
-              <span className="word" key={w}><span>{w}</span></span>
+            {DESC.map((w, i) => (
+              <span className="desc_item" key={i}><span className="desc_word">{w}</span></span>
             ))}
           </p>
         </div>
-      </div>
-      <div className="spot_meta">
-        <span>디지털 솔루션 · 도메인 · 통합 인증 · 교육 기술</span>
-        <button className="scroll_hint" onClick={() => scrollToTarget('#manifesto')} aria-label="다음 섹션으로">
-          <span>SCROLL</span><i />
-        </button>
       </div>
     </section>
   )
