@@ -54,7 +54,7 @@ export default function Roadmap() {
       <div className="roadmap_pin">
         <div className="inner">
           <div className="title_box">
-            <h2 id="roadmap-title" className="section_title" data-no="05" data-label="Roadmap">작은 단위로 검증하며 단계적으로 성장합니다.</h2>
+            <h2 id="roadmap-title" className="section_title">작은 단위로 검증하며 단계적으로 성장합니다.</h2>
             <p className="desc">디지털 솔루션, 도메인, 통합 인증, 교육 서비스에 집중합니다.<br />추진 계획이며 출시 일정과 협력 관계는 확정되지 않았습니다.</p>
           </div>
 

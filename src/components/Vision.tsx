@@ -36,7 +36,7 @@ export default function Vision() {
     <section ref={root} id="vision" className="vision section" aria-labelledby="vision-title">
       <div className="inner">
         <div className="title_box">
-          <h2 id="vision-title" className="section_title" data-no="01" data-label="Vision">
+          <h2 id="vision-title" className="section_title">
             <span className="mask"><span>기술의 기반을 만들고,</span></span>
             <span className="mask"><span>새로운 시작을 지원합니다.</span></span>
           </h2>

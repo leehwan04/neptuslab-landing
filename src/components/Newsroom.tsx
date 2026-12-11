@@ -1,9 +1,35 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NEWS, SITE } from '../data'
-import { gsap, staticMode } from '../lib/motion'
+import { gsap, ScrollTrigger, staticMode } from '../lib/motion'
+
+type Item = { title: string; date: string; type: string; tags: string[]; image: string; href: string }
+type Live = { href: string; image: string; category: string; type: string; date: string; title: string; tags: string[] }
+const hangul = /[\uAC00-\uD7A3]/
+
+// 공식 뉴스룸 목록을 Pages Function(/api/news)으로 받아 최신 3건을 표시. 실패 시 내장 데이터 사용.
+function useLatestNews(): Item[] {
+  const [items, setItems] = useState<Item[]>(NEWS)
+  useEffect(() => {
+    let alive = true
+    fetch('/api/news', { headers: { accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { posts?: Live[] } | null) => {
+        if (!alive || !d?.posts?.length) return
+        setItems(d.posts.slice(0, 3).map((p) => ({
+          title: p.title, date: p.date, type: p.type, image: p.image, href: p.href,
+          tags: [p.category, ...p.tags.filter((t) => hangul.test(t) && t !== p.category)].filter(Boolean)
+        })))
+        requestAnimationFrame(() => ScrollTrigger.refresh())
+      })
+      .catch(() => {})
+    return () => { alive = false }
+  }, [])
+  return items
+}
 
 export default function Newsroom() {
   const root = useRef<HTMLElement>(null)
+  const items = useLatestNews()
 
   useLayoutEffect(() => {
     if (staticMode()) return
@@ -24,12 +50,12 @@ export default function Newsroom() {
     <section ref={root} id="newsroom" className="news section" aria-labelledby="news-title">
       <div className="inner">
         <div className="title_box news_head">
-          <h2 id="news-title" className="section_title" data-no="06" data-label="Newsroom">넵터스랩의 최신 소식을 전합니다.</h2>
+          <h2 id="news-title" className="section_title">넵터스랩의 최신 소식을 전합니다.</h2>
           <a className="link_more" href={`${SITE}/updates`} target="_blank" rel="noopener">더 보기</a>
         </div>
         <ul className="news_list">
-          {NEWS.map((n) => (
-            <li className="news_item" key={n.href}>
+          {items.map((n, i) => (
+            <li className="news_item" key={i}>
               <a href={n.href} target="_blank" rel="noopener">
                 <div className="thumb">
                   <img src={n.image} alt="" loading="lazy" decoding="async" />

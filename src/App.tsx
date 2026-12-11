@@ -4,7 +4,6 @@ import Hero from './components/Hero'
 import Manifesto from './components/Manifesto'
 import Vision from './components/Vision'
 import Values from './components/Values'
-import Ecosystem from './components/Ecosystem'
 import Technology from './components/Technology'
 import Roadmap from './components/Roadmap'
 import Newsroom from './components/Newsroom'
@@ -34,7 +33,6 @@ export default function App() {
         <Manifesto />
         <Vision />
         <Values />
-        <Ecosystem />
         <Technology />
         <Roadmap />
         <Newsroom />

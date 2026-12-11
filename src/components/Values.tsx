@@ -51,7 +51,7 @@ export default function Values() {
     <section ref={root} className="values" aria-labelledby="values-title">
       <div className="values_pin">
         <div className="inner values_head">
-          <h2 id="values-title" className="section_title" data-no="02" data-label="Values">
+          <h2 id="values-title" className="section_title">
             명확한 정보와 실제 문제 해결,<br />
             검증 가능한 기술과 책임 있는 운영.
           </h2>

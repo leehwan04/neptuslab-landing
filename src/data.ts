@@ -5,7 +5,6 @@ export const SITE = 'https://www.neptuslab.com'
 
 export const NAV = [
   { id: 'vision', label: '비전' },
-  { id: 'ecosystem', label: '생태계' },
   { id: 'technology', label: '기술' },
   { id: 'roadmap', label: '로드맵' },
   { id: 'newsroom', label: '뉴스룸' }
@@ -207,7 +206,7 @@ export const NEWS = [
     date: '2026.11.26',
     type: '사업 소식',
     tags: ['넵터스랩'],
-    image: '/visual/news-launch.webp',
+    image: '/visual/news-default.svg',
     href: `${SITE}/updates/news/news-20261126-2a6c549e21b3492a98395eab25d39c29`
   },
   {
@@ -215,7 +214,7 @@ export const NEWS = [
     date: '2026.11.26',
     type: '사업 소식',
     tags: ['누비오', '도메인'],
-    image: '/visual/news-domain.webp',
+    image: '/visual/news-default.svg',
     href: `${SITE}/updates/news/neptus-cloud-development-direction`
   }
 ]
